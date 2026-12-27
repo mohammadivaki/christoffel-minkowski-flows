@@ -14,12 +14,7 @@ This repository contains a Lean 4 formalization of [Christoffel–Minkowski flow
 Page 2376 defines $p_k$ as the elementary symmetric sum of degree $k$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). Write $p_k[s]=p_k(\bar\nabla^2s+s\bar g)$ and let $s_0$ and $\tilde s_\infty$ denote the support functions of the initial body and the centered limit. Lemma 4.1 and (6.6) give
 
 $$
-p_k[\tilde s_\infty]=\gamma\varphi,
-$$
-
-$$
-\gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}
-{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
+p_k[\tilde s_\infty]=\gamma\varphi,\quad \gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
 $$
 
 Thus the centered limit solves (1.1) exactly when $\gamma=1$. In general, [dilating the limit](ChristoffelMinkowski/PaperDilation.lean) by $\gamma^{-1/k}$ gives a solution of (1.1). For example, when $n=2$, $k=1$ and $\varphi=1$, the [unit sphere](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) is stationary with $p_1=2$. In this case the solution of (1.1) has radius $1/2$.
