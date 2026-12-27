@@ -36,19 +36,16 @@ The numbering follows the published version. The declarations below belong to th
 
 The types of the theorems specify their mathematical hypotheses. To read them in Lean, open the project and run the following commands in a Lean file.
 
-~~~lean
-import ChristoffelMinkowski
-open ChristoffelMinkowski
-open Paper in
-#print theorem_1_1_normalized
-#print Paper.Flow
-#print Paper.CenteredLimit
-#print Paper.corollary_1_2
-
-open Spherical in
-#print InitialHypersurface
-#print Spherical.Prescribed
-~~~
+`import ChristoffelMinkowski`<br>
+`open ChristoffelMinkowski`<br>
+`open Paper in`<br>
+`#print theorem_1_1_normalized`<br>
+`#print Paper.Flow`<br>
+`#print Paper.CenteredLimit`<br>
+`#print Paper.corollary_1_2`<br>
+`open Spherical in`<br>
+`#print InitialHypersurface`<br>
+`#print Spherical.Prescribed`
 
 </details>
 
@@ -67,7 +64,7 @@ The paragraph preceding Theorem 1.1 describes the fixed points of (1.4) as solut
 
 Let $s_0$ and $\tilde{s}_{\infty}$ denote the support functions of the initial body and the centered limit, respectively. With $p_k[s]=p_k(\bar{\nabla}^2s+s\bar{g})$, Lemma 4.1 and (6.6) yield
 
-<p align="center">$\displaystyle p_k[\tilde s_\infty]=\gamma\varphi,\quad \gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.$</p>
+<p align="center">$\displaystyle p_k[\tilde s_\infty]=\gamma\varphi,$ $\displaystyle \gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.$</p>
 
 Since $p_k$ is homogeneous of degree $k$, the support function $\gamma^{-1/k}\tilde{s}_{\infty}$ solves (1.1). By [PaperDilation](ChristoffelMinkowski/PaperDilation.lean), the embeddings
 
@@ -100,7 +97,7 @@ For a finite Borel measure, [SurfaceNormalize](ChristoffelMinkowski/SurfaceNorma
 
 [Nonnecessity](ChristoffelMinkowski/Nonnecessity.lean) verifies the assertion that the weak inequality in the introduction is not necessary. The following explicit example is an addition to the discussion on p. 2376. For a unit vector $a$ take
 
-<p align="center">$\displaystyle s(u)=1+\frac14\langle a,u\rangle^4,\qquad \varphi=p_k[s].$</p>
+<p align="center">$\displaystyle s(u)=1+\frac14\langle a,u\rangle^4,$ $\varphi=p_k[s].$</p>
 
 All radii are at least $1/4$. At $a$ they are all $1/4$. At $u,v$ with $u+v=a$ they are at least $3/4$. Thus $\varphi(u),\varphi(v)>2^k\varphi(a)$. The function $\varphi^{-1/k}$ violates the support inequality at this triple. The example works for every $1\le k\le n$. The strict inequality persists in a neighborhood in the even Hölder space, where the neighborhood theorem yields solvability.
 
@@ -193,11 +190,7 @@ Section 2 cites Makowski for short-time existence. [Short.short_time](Christoffe
 
 #### The calculation on p. 2388
 
-For the [difference quotient in Lemma 6.2](#2-the-difference-quotient-in-lemma-62), let $A_0=A(t,\xi)$ and $A_1=A(t,\xi+\tau e_{\ell})$. Set $A_s=(1-s)A_0+sA_1$. To compute $\delta_{\tau}(vF(A))$, we differentiate
-
-<p align="center">$\displaystyle v(t,\xi+s\tau e_{\ell})F(A_s)$</p>
-
-with respect to $s$. Differentiating the first factor yields the integral involving $\partial v/\partial\xi^{\ell}$. Differentiating the second yields the coefficient of $\delta_{\tau}A$. In Lean, [`Regularity.SegmentData.quotient`](ChristoffelMinkowski/Regularity.lean#L85-L88) proves the decomposition of $\delta_{\tau}(vF(A))$, and [`Regularity.difference_equation`](ChristoffelMinkowski/Regularity.lean#L112-L119) includes the term $\mu(t)\delta_{\tau}(vf)$.
+For the [difference quotient in Lemma 6.2](#2-the-difference-quotient-in-lemma-62), let $A_0=A(t,\xi)$ and $A_1=A(t,\xi+\tau e_{\ell})$. Set $A_s=(1-s)A_0+sA_1$. To compute $\delta_{\tau}(vF(A))$, we differentiate $v(t,\xi+s\tau e_{\ell})F(A_s)$ with respect to $s$. Differentiating the first factor yields the integral involving $\partial v/\partial\xi^{\ell}$. Differentiating the second yields the coefficient of $\delta_{\tau}A$. In Lean, [`Regularity.SegmentData.quotient`](ChristoffelMinkowski/Regularity.lean#L85-L88) proves the decomposition of $\delta_{\tau}(vF(A))$, and [`Regularity.difference_equation`](ChristoffelMinkowski/Regularity.lean#L112-L119) includes the term $\mu(t)\delta_{\tau}(vf)$.
 
 </details>
 
@@ -208,17 +201,17 @@ with respect to $s$. Differentiating the first factor yields the integral involv
 
 The argument after (6.6) identifies every subsequential limit of the centered hypersurfaces. [CenteredConvergence](ChristoffelMinkowski/CenteredConvergence.lean) and [SmoothLabels](ChristoffelMinkowski/SmoothLabels.lean) express this result by smooth convergence of the inverse Gauss maps. The parameter there is the normal $u$. In (1.4) the parameter $y$ is fixed by the initial embedding, and $u=\nu_t(y)$ varies with time. The following additional argument is used only to control this change of parameters.
 
-Write $J(t)=\int_{\mathbb{S}^n}s_t\varphi\thinspace d\omega$ and let $v_t$ be the normal velocity as a function of $u$. On the compact family constructed in §6, [StabilityFamily](ChristoffelMinkowski/StabilityFamily.lean) proves
+Write $J(t)=\int_{\mathbb{S}^n}s_t\varphi\thinspace d\omega$ and $D(t)=-J'(t)$. Let $v_t$ be the normal velocity as a function of $u$. On the compact family constructed in §6, [StabilityFamily](ChristoffelMinkowski/StabilityFamily.lean) proves
 
-<p align="center">$\displaystyle 0\le J(t)-J(\infty)\le C\bigl(-J'(t)\bigr),$</p>
+<p align="center">$\displaystyle 0\le J(t)-J(\infty)\le CD(t),$</p>
 
-<p align="center">$\displaystyle \int_{\mathbb{S}^n}v_t^2\thinspace d\omega\le M\bigl(-J'(t)\bigr).$</p>
+<p align="center">$\displaystyle \int_{\mathbb{S}^n}v_t^2\thinspace d\omega\le MD(t).$</p>
 
 For the first inequality, [StabilityGap](ChristoffelMinkowski/StabilityGap.lean) and [StabilityPairing](ChristoffelMinkowski/StabilityPairing.lean) quantify the equality case of the Newton tensor comparison. [TraceControl](ChristoffelMinkowski/TraceControl.lean) applies the spherical Poincaré inequality to the difference of the inverse Gauss maps after a translation. [StabilityScale](ChristoffelMinkowski/StabilityScale.lean) uses conservation of the mixed integral. The comparison density is $\mu(t)^{-k}\varphi$, obtained by dilating the limit in (6.6). [StabilityPower](ChristoffelMinkowski/StabilityPower.lean) estimates both squared differences, of the densities and of their negative powers, by the dissipation in Lemma 4.1.
 
-[StabilityTime](ChristoffelMinkowski/StabilityTime.lean) first proves exponential decay of $J(t)-J(\infty)$. The uniform Lipschitz bound for $J'$ in [SpeedRegularity](ChristoffelMinkowski/SpeedRegularity.lean) then implies exponential decay of the squared $L^2$ norm of $v_t$. [DecayInterpolation](ChristoffelMinkowski/DecayInterpolation.lean) passes to all spatial derivatives. If $G_t$ denotes the inverse Gauss map, the tangential part of (1.4) reads
+[StabilityTime](ChristoffelMinkowski/StabilityTime.lean) first proves exponential decay of $J(t)-J(\infty)$. The uniform Lipschitz bound for $J'$ in [SpeedRegularity](ChristoffelMinkowski/SpeedRegularity.lean) then implies exponential decay of the squared $L^2$ norm of $v_t$. [DecayInterpolation](ChristoffelMinkowski/DecayInterpolation.lean) passes to all spatial derivatives. Let $G_t$ denote the inverse Gauss map. At $u=\nu_t(y)$ the tangential part of (1.4) gives
 
-<p align="center">$\displaystyle DG_t(\nu_t(y))\thinspace \partial_t\nu_t(y)=-\bar\nabla v_t(\nu_t(y)).$</p>
+<p align="center">$\displaystyle DG_t(u)\thinspace \partial_t\nu_t(y)=-\bar\nabla v_t(u).$</p>
 
 [NormalDrift](ChristoffelMinkowski/NormalDrift.lean), [NormalLimit](ChristoffelMinkowski/NormalLimit.lean) and [LabelComposition](ChristoffelMinkowski/LabelComposition.lean) prove smooth convergence of the normal maps to a diffeomorphism and pass to the compositions. [FixedLabels](ChristoffelMinkowski/FixedLabels.lean) concludes the proof with $y$ fixed. The definition [`Paper.CenteredLimit`](ChristoffelMinkowski/PaperDilation.lean) requires uniform convergence of the spatial derivatives of every order, computed on extensions constant along rays.
 
@@ -250,13 +243,13 @@ For $1\le k < n$ this proof applies Theorem 1.1 to the unit sphere along the str
 
 By [ConeSupport](ChristoffelMinkowski/ConeSupport.lean), [ProductSupport](ChristoffelMinkowski/ProductSupport.lean) and [HessianDensity](ChristoffelMinkowski/HessianDensity.lean), the nonzero eigenvalues of $D^2u_a$ are $r_i/\lVert x\rVert$. The remaining eigenvalues vanish. Since $D_wu_a=a$, the right-hand side can be written as a fixed smooth function of $x$ and $D_wu_a$. [NewtonParabolic](ChristoffelMinkowski/NewtonParabolic.lean) proves ellipticity and concavity on the required sets. [EllipticInterior](ChristoffelMinkowski/EllipticInterior.lean) applies the parabolic Evans–Krylov and Schauder estimates to the stationary functions $u_a$ on the time interval $(0,1]$. [EllipticBounds](ChristoffelMinkowski/EllipticBounds.lean) verifies the compactness hypotheses. Restriction to $w=0$ and $\lVert x\rVert=1$ yields bounds for every spatial derivative of the supports.
 
-For the limiting support function, the proof of the Guan–Ma full-rank theorem begins with the [Minkowski identities](ChristoffelMinkowski/MinkowskiIdentity.lean). For $0\le\ell < n$ these read
+For the limiting support function, the proof of the Guan–Ma full-rank theorem begins with the [Minkowski identities](ChristoffelMinkowski/MinkowskiIdentity.lean). Write $\int g=\int_{\mathbb{S}^n}g\thinspace d\omega$. For $0\le\ell < n$ we have
 
-<p align="center">$\displaystyle (n-\ell)\int s p_\ell\thinspace d\omega =(\ell+1)\int p_{\ell+1}\thinspace d\omega.$</p>
+<p align="center">$\displaystyle (n-\ell)\int s p_\ell=(\ell+1)\int p_{\ell+1}.$</p>
 
-Here both integrals are over $\mathbb{S}^n$. Dividing by $(n-\ell)\binom{n}{\ell}$ gives the equivalent identity
+Dividing by $(n-\ell)\binom{n}{\ell}$ gives the equivalent identity
 
-<p align="center">$\displaystyle \int s\frac{p_\ell}{\binom{n}{\ell}}\thinspace d\omega =\int\frac{p_{\ell+1}}{\binom{n}{\ell+1}}\thinspace d\omega.$</p>
+<p align="center">$\displaystyle \int s\frac{p_\ell}{\binom{n}{\ell}}=\int\frac{p_{\ell+1}}{\binom{n}{\ell+1}}.$</p>
 
 Since $s>0$ after translation and the radii are nonnegative, iteration from $p_0=1$ shows that the integral of $p_n$ is positive. Hence all the radii are positive at some point. [GuanMaVariation](ChristoffelMinkowski/GuanMaVariation.lean) varies an eigenvector corresponding to the least principal radius along geodesics. [GuanMaInverse](ChristoffelMinkowski/GuanMaInverse.lean) and [GuanMaError](ChristoffelMinkowski/GuanMaError.lean) control the quadratic terms at a contact point. The [spherical cap barrier](ChristoffelMinkowski/GuanMaBarrier.lean) and [GuanMa.constant_rank](ChristoffelMinkowski/GuanMaFullRank.lean) exclude any zero of the least principal radius.
 
@@ -283,20 +276,20 @@ The project uses the [Gårding cone](Vendor/PaperLib/Analysis/NonlinearPotential
 
 Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$.
 
-With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
+With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. Write $\int g=\int_{\mathbb{S}^n}g\thinspace d\omega$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
 
 $$
 dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega,
 $$
 
 $$
-\int_{\mathbb{S}^n}s_K p_k[s_K]\thinspace d\omega=(n+1)\binom{n}{k}W_{n-k}(K).
+\int s_K p_k[s_K]=(n+1)\binom{n}{k}W_{n-k}(K).
 $$
 
 Let $\tilde s$ be the support function with the centroid as origin. Write $a=\min\tilde s$, $b=\max\tilde s$ and $p_j=p_j[\tilde s]$. The [mixed-volume comparison](ChristoffelMinkowski/MixedComparison.lean) in Lemma 4.2 reads
 
 $$
-\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\tilde s p_k\thinspace d\omega
+\frac{1}{|\mathbb{S}^n|}\int\tilde s p_k
 \le \binom{n}{k}b^{k+1}.
 $$
 
@@ -304,24 +297,24 @@ The bounds in Lemma 4.3 follow by taking $j=k-1$ and $j=k$ in the inequalities
 
 $$
 \binom{n}{j}a^j
-\le \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}p_j\thinspace d\omega
+\le \frac{1}{|\mathbb{S}^n|}\int p_j
 \le \binom{n}{j}b^j.
 $$
 
 ### 2. The difference quotient in Lemma 6.2
 
-In the last equation on p. 2387, the factor $v$ is printed outside the spatial difference quotient,
+In the last equation on p. 2387, write $F=F(A)$. The factor $v$ is printed outside the spatial difference quotient,
 
 $$
-\partial_t\delta_{\tau}\rho=\bigl[\delta_{\tau}(\mu f-F(A))\bigr]v.
+\partial_t\delta_{\tau}\rho=\bigl[\delta_{\tau}(\mu f-F)\bigr]v.
 $$
 
 The equation should be
 
 $$
 \begin{aligned}
-\partial_t\delta_{\tau}\rho&=\delta_{\tau}\bigl((\mu f-F(A))v\bigr)\\
-&=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF(A)).
+\partial_t\delta_{\tau}\rho&=\delta_{\tau}\bigl((\mu f-F)v\bigr)\\
+&=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF).
 \end{aligned}
 $$
 
@@ -341,13 +334,11 @@ The proof at the end of §6 identifies all subsequential limits up to translatio
 
 With [elan](https://github.com/leanprover/elan) installed, run the following commands at the repository root.
 
-```bash
-lake exe cache get
-lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement
-lake env lean Verify.lean
-lake env lean VerifyStrict.lean
-lake env lean VerifySupplement.lean
-```
+1. `lake exe cache get`
+2. `lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement`
+3. `lake env lean Verify.lean`
+4. `lake env lean VerifyStrict.lean`
+5. `lake env lean VerifySupplement.lean`
 
 The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins mathlib. The bundled [PaperLib and TauCeti sources](Vendor/README.md) retain their upstream licenses.
 
