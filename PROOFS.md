@@ -76,36 +76,29 @@ All radii are at least $1/4$. At $a$ they are all $1/4$. At $u,v$ with $u+v=a$ t
 
 ### The two normalizations of area measure
 
-Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this definition in [`pk`](ChristoffelMinkowski/Radii.lean). Thus $p_j=\binom{n}{j}R^j$ on a sphere of radius $R$.
+In Lean, [`pk`](ChristoffelMinkowski/Radii.lean) denotes the sum $p_k$ displayed on p. 2376. The formula for the density of the area measure on the same page and the mixed-volume comparisons in Lemmas 4.2 and 4.3 implicitly use the normalized polynomial $p_k/\binom{n}{k}$. The two conventions agree for $k=n$. For $1\le k < n$ the difference is already apparent on a sphere of radius $R$. The sum is $\binom{n}{k}R^k$, whereas the upper and lower bounds in Lemma 4.3 both equal $R^k$.
 
 With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
 
 $$
-dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega.
+dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega,
 $$
-
-In particular,
 
 $$
 \int_{\mathbb{S}^n}s_K p_k[s_K]\thinspace d\omega=(n+1)\binom{n}{k}W_{n-k}(K).
 $$
 
-Let $\tilde s$ be the support function with the centroid as origin. Write $a=\min\tilde s$, $b=\max\tilde s$ and $p_j=p_j[\tilde s]$. With this convention the comparison in Lemma 4.2 reads
+For $0<a\le s\le b$, [MixedComparison](ChristoffelMinkowski/MixedComparison.lean) proves
 
 $$
-\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\tilde s p_k\thinspace d\omega
-\le \binom{n}{k}b^{k+1}.
+a^j\le\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\frac{p_j[s]}{\binom{n}{j}}\thinspace d\omega
+\le b^j,
 $$
 
-The bounds in Lemma 4.3 follow by taking $j=k-1$ and $j=k$ in the inequalities
-
 $$
-\binom{n}{j}a^j
-\le \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}p_j\thinspace d\omega
-\le \binom{n}{j}b^j.
+\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}s\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega
+\le b^{k+1}.
 $$
-
-[MixedComparison](ChristoffelMinkowski/MixedComparison.lean) proves the second comparison for every $0\le j\le n$ and the first for every $1\le k\le n$. For a ball, equality holds in each comparison. With the normalized polynomial $p_j/\binom{n}{j}$, the area measure and the comparisons take the form printed on pp. 2376, 2382 and 2383.
 
 For fixed $\varphi$, dividing $p_k$ by $\binom{n}{k}$ in (1.4) multiplies the normal speed by $\binom{n}{k}^{1/k}$, which amounts to a constant change of time. In (6.6) the coefficient $\gamma$ is then divided by $\binom{n}{k}$. The dependence on the initial body remains. For instance, every sphere of radius $R$ is stationary for $\varphi=1$. With the normalized polynomial it solves (1.1) precisely when $R=1$.
 
