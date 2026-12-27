@@ -1,95 +1,31 @@
-# Christoffel–Minkowski flows
+# Formalization of `doi:10.1090/tran/8683`
 
-This repository contains a Lean 4 formalization of [Christoffel–Minkowski flows](https://doi.org/10.1090/tran/8683) by Paul Bryan, Mohammad N. Ivaki and Julian Scheuer, *Trans. Amer. Math. Soc.* **376** (2023), 2373–2393 ([arXiv:2005.14680](https://arxiv.org/abs/2005.14680)).
+> **Version formalized** · The [published journal article](https://doi.org/10.1090/tran/8683) (2023), pp. 2373–2393. The numbering and page references in the notes follow this edition.
+
+Lean 4 (`v4.37.0`) formalization of *Christoffel–Minkowski flows* by Paul Bryan, Mohammad N. Ivaki and Julian Scheuer.
+
+[Architecture](#architecture) · [Source Correspondence](#source-correspondence) · [Formalization Notes](#formalization-notes) · [Build and Verification](#build-and-verification)
+
+## Source & Attribution
+
+- **Title** · *Christoffel–Minkowski flows*
+- **Authors** · Paul Bryan, Mohammad N. Ivaki and Julian Scheuer
+- **Source** · [arXiv:2005.14680v1](https://arxiv.org/abs/2005.14680v1) · *Transactions of the American Mathematical Society* **376** (2023), 2373–2393 · [DOI 10.1090/tran/8683](https://doi.org/10.1090/tran/8683)
+- **Copyright of the journal article** · © 2023 Paul Bryan, Mohammad N. Ivaki and Julian Scheuer.
+- **Source paper license** · The journal article refers to the [AMS terms of use](https://www.ams.org/journal-terms-of-use). The preprint carries the [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/).
+- **Adaptation** · The Lean proofs and this guide were prepared with AI assistance. The [formalization notes](#formalization-notes) explain where the Lean statements or proofs differ from the source.
+- **Formalization license** · The project has no repository-wide license. The [bundled libraries and adapted PaperLib modules](Vendor/README.md) retain their own copyright and license notices.
+
+## Architecture
 
 - [**Theorem 1.1**](ChristoffelMinkowski/PaperResult.lean) proves global existence and uniqueness for (1.4) and smooth convergence after centering, with the normalization in (6.6). The flow preserves $W_{n-k}$ for $1\le k\le n$.
 - [**Corollary 1.2**](ChristoffelMinkowski/Statements.lean) gives a smooth, strictly convex solution of (1.1) under the weak inequality in (1.3) for $1\le k<n$. The [area measure formulation](ChristoffelMinkowski/PaperCorollary.lean) gives uniqueness up to translation.
 
-[Comments on the paper](#comments-on-the-paper) · [Build and verification](#build-and-verification) · [Source correspondence](#source-correspondence)
+[ChristoffelMinkowski.lean](ChristoffelMinkowski.lean) imports the main results. The [supplement](ChristoffelMinkowski/Supplement.lean) collects examples and related results. The [project metadata](formalization.yaml) lists the modules and declarations.
 
-## Comments on the paper
+## Source Correspondence
 
-### 1. Area measures and the comparisons in Lemmas 4.2 and 4.3
-
-Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$.
-
-With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
-
-$$
-dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega,
-$$
-
-$$
-\int_{\mathbb{S}^n}s_K p_k[s_K]\thinspace d\omega=(n+1)\binom{n}{k}W_{n-k}(K).
-$$
-
-Let $\tilde s$ be the support function with the centroid as origin. Write $a=\min\tilde s$, $b=\max\tilde s$ and $p_j=p_j[\tilde s]$. The [mixed-volume comparison](ChristoffelMinkowski/MixedComparison.lean) in Lemma 4.2 reads
-
-$$
-\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\tilde s p_k\thinspace d\omega
-\le \binom{n}{k}b^{k+1}.
-$$
-
-The bounds in Lemma 4.3 follow by taking $j=k-1$ and $j=k$ in the inequalities
-
-$$
-\binom{n}{j}a^j
-\le \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}p_j\thinspace d\omega
-\le \binom{n}{j}b^j.
-$$
-
-### 2. The difference quotient in Lemma 6.2
-
-In the last equation on p. 2387, the factor $v$ is printed outside the spatial difference quotient,
-
-$$
-\partial_t\delta_{\tau}\rho=\bigl[\delta_{\tau}(\mu f-F(A))\bigr]v.
-$$
-
-The equation should be
-
-$$
-\begin{aligned}
-\partial_t\delta_{\tau}\rho&=\delta_{\tau}\bigl((\mu f-F(A))v\bigr)\\
-&=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF(A)).
-\end{aligned}
-$$
-
-In (6.1), the factor $v$ depends on the spatial variable $\xi$, whereas $\mu$ depends only on $t$.
-
-The placement of $v$ on p. 2387 is a typographical error. The proof continues with the correct equation on p. 2388. The first calculation expands $\delta_{\tau}(vF(A))$ and includes the term involving $\partial v/\partial\xi^{\ell}$. The spatial $C^2$ estimates for $\rho$ and the bound for $\mu$ control $\mu(t)\delta_{\tau}(vf)$, which is included in $\Psi_1$.
-
-### 3. Smooth convergence and the choice of parameters
-
-The proof at the end of §6 identifies all subsequential limits up to translation. The centroid fixes the translation. [StrictTheorem.lean](ChristoffelMinkowski/StrictTheorem.lean) proves smooth convergence in the inverse Gauss parametrization. The additional argument in [FixedLabels.lean](ChristoffelMinkowski/FixedLabels.lean) uses decay of the normal speed to prove smooth convergence with the original labels in (1.4).
-
-### 4. The strict and weak cases
-
-[VerifyStrict.lean](VerifyStrict.lean) checks that Theorem 1.1 is independent of the constant rank theorem and the approximation argument in §7. For Corollary 1.2, [GuanMaFullRank.lean](ChristoffelMinkowski/GuanMaFullRank.lean) proves the required full-rank conclusion by applying the maximum principle to the least principal radius. A related proof on the round sphere appears in [crt-viscosity](https://github.com/mohammadivaki/crt-viscosity/blob/dfad9419f3cc04437d1ce74f7dae66f433162b10/CrtViscosity/Applications/SpaceformApps.lean#L289).
-
-## Build and verification
-
-With [elan](https://github.com/leanprover/elan) installed, run the following commands at the repository root.
-
-```bash
-lake exe cache get
-lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement
-lake env lean Verify.lean
-lake env lean VerifyStrict.lean
-lake env lean VerifySupplement.lean
-```
-
-The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins mathlib. The bundled [PaperLib and TauCeti sources](Vendor/README.md) retain their upstream licenses. See [formalization.yaml](formalization.yaml) for the paper and theorem metadata.
-
-The [main audit](Verify.lean) checks 6,719 theorem declarations across 537 modules. The [supplementary audit](VerifySupplement.lean) checks 155 declarations across 11 modules. The 73,726 lines of Lean source contain no `sorry`, `admit` or custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
-
-For an independent check, run `python3 VerifyExport.py` after building. The [script](VerifyExport.py) exports selected theorems with their dependencies and replays them using six checkers in the pinned toolchain.
-
-The formalization was developed with AI assistance. Lean verifies the stated theorems. The comments above explain how their hypotheses and conclusions correspond to the published paper.
-
-## Source correspondence
-
-The numbering follows the published version. [ChristoffelMinkowski.lean](ChristoffelMinkowski.lean) imports the main results. The declarations below belong to the namespace `ChristoffelMinkowski` unless otherwise indicated.
+The numbering follows the published version. The declarations below belong to the namespace `ChristoffelMinkowski` unless otherwise indicated.
 
 <details>
 <summary>Main declarations and hypotheses</summary>
@@ -338,3 +274,83 @@ The project uses the [Gårding cone](Vendor/PaperLib/Analysis/NonlinearPotential
 [Supplement](ChristoffelMinkowski/Supplement.lean) contains the round examples, [a smooth explicit example outside the weak convexity assumption](ChristoffelMinkowski/Supplement/Nonnecessity.lean) and independent arguments for comparison, including the local approximation near $\tau=1$ and the minimum argument for a support already known to have constant rank. The proof of Corollary 1.2 uses the entropy minimization on the full interval and the least principal radius argument above.
 
 </details>
+
+<a name="comments-on-the-paper"></a>
+
+## Formalization Notes
+
+### 1. Area measures and the comparisons in Lemmas 4.2 and 4.3
+
+Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$.
+
+With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
+
+$$
+dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega,
+$$
+
+$$
+\int_{\mathbb{S}^n}s_K p_k[s_K]\thinspace d\omega=(n+1)\binom{n}{k}W_{n-k}(K).
+$$
+
+Let $\tilde s$ be the support function with the centroid as origin. Write $a=\min\tilde s$, $b=\max\tilde s$ and $p_j=p_j[\tilde s]$. The [mixed-volume comparison](ChristoffelMinkowski/MixedComparison.lean) in Lemma 4.2 reads
+
+$$
+\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\tilde s p_k\thinspace d\omega
+\le \binom{n}{k}b^{k+1}.
+$$
+
+The bounds in Lemma 4.3 follow by taking $j=k-1$ and $j=k$ in the inequalities
+
+$$
+\binom{n}{j}a^j
+\le \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}p_j\thinspace d\omega
+\le \binom{n}{j}b^j.
+$$
+
+### 2. The difference quotient in Lemma 6.2
+
+In the last equation on p. 2387, the factor $v$ is printed outside the spatial difference quotient,
+
+$$
+\partial_t\delta_{\tau}\rho=\bigl[\delta_{\tau}(\mu f-F(A))\bigr]v.
+$$
+
+The equation should be
+
+$$
+\begin{aligned}
+\partial_t\delta_{\tau}\rho&=\delta_{\tau}\bigl((\mu f-F(A))v\bigr)\\
+&=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF(A)).
+\end{aligned}
+$$
+
+In (6.1), the factor $v$ depends on the spatial variable $\xi$, whereas $\mu$ depends only on $t$.
+
+The placement of $v$ on p. 2387 is a typographical error. The proof continues with the correct equation on p. 2388. The first calculation expands $\delta_{\tau}(vF(A))$ and includes the term involving $\partial v/\partial\xi^{\ell}$. The spatial $C^2$ estimates for $\rho$ and the bound for $\mu$ control $\mu(t)\delta_{\tau}(vf)$, which is included in $\Psi_1$.
+
+### 3. Smooth convergence and the choice of parameters
+
+The proof at the end of §6 identifies all subsequential limits up to translation. The centroid fixes the translation. [StrictTheorem.lean](ChristoffelMinkowski/StrictTheorem.lean) proves smooth convergence in the inverse Gauss parametrization. The additional argument in [FixedLabels.lean](ChristoffelMinkowski/FixedLabels.lean) uses decay of the normal speed to prove smooth convergence with the original labels in (1.4).
+
+### 4. The strict and weak cases
+
+[VerifyStrict.lean](VerifyStrict.lean) checks that Theorem 1.1 is independent of the constant rank theorem and the approximation argument in §7. For Corollary 1.2, [GuanMaFullRank.lean](ChristoffelMinkowski/GuanMaFullRank.lean) proves the required full-rank conclusion by applying the maximum principle to the least principal radius. A related proof on the round sphere appears in [crt-viscosity](https://github.com/mohammadivaki/crt-viscosity/blob/dfad9419f3cc04437d1ce74f7dae66f433162b10/CrtViscosity/Applications/SpaceformApps.lean#L289).
+
+## Build and Verification
+
+With [elan](https://github.com/leanprover/elan) installed, run the following commands at the repository root.
+
+```bash
+lake exe cache get
+lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement
+lake env lean Verify.lean
+lake env lean VerifyStrict.lean
+lake env lean VerifySupplement.lean
+```
+
+The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins mathlib. The bundled [PaperLib and TauCeti sources](Vendor/README.md) retain their upstream licenses.
+
+The [main audit](Verify.lean) checks 6,719 theorem declarations across 537 modules. The [supplementary audit](VerifySupplement.lean) checks 155 declarations across 11 modules. The 73,726 lines of Lean source contain no `sorry`, `admit` or custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+
+For an independent check, run `python3 VerifyExport.py` after building. The [script](VerifyExport.py) exports selected theorems with their dependencies and replays them using six checkers in the pinned toolchain.
