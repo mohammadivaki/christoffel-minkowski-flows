@@ -55,7 +55,7 @@ The declarations below belong to the namespace `ChristoffelMinkowski`. Equation 
 | **Proposition 3.1** | Pinching with a constant independent of the existence interval. | `Spherical.finite_pinching` | [FinitePinching.lean](ChristoffelMinkowski/FinitePinching.lean) |
 | **Remark 3.2** | Tensor estimate for a nonnegative multiplier under the gradient and reaction inequalities. | `Spherical.remark_3_2` | [GeneralPinching.lean](ChristoffelMinkowski/GeneralPinching.lean) |
 | **Remark 3.3** | Persistence of strict convexity at a smooth endpoint. | `Spherical.remark_3_3` | [EndpointConvex.lean](ChristoffelMinkowski/EndpointConvex.lean) |
-| **Lemma 4.1** | Conservation of $\int s p_k\,d\omega$, monotonicity of $\int s\varphi\,d\omega$ and the equality case. | `Spherical.lemma_4_1`, `Spherical.stationary_motion` | [PaperMonotonicity.lean](ChristoffelMinkowski/PaperMonotonicity.lean) |
+| **Lemma 4.1** | Conservation of $\int s p_k\thinspace d\omega$, monotonicity of $\int s\varphi\thinspace d\omega$ and the equality case. | `Spherical.lemma_4_1`, `Spherical.stationary_motion` | [PaperMonotonicity.lean](ChristoffelMinkowski/PaperMonotonicity.lean) |
 | **Lemmas 4.2–4.3** | Bounds for the centered support, inradius and global term $\mu$. | `Spherical.finite_size` | [FiniteSize.lean](ChristoffelMinkowski/FiniteSize.lean) |
 | **Lemmas 5.1–5.3** | Persistence of interior balls, upper curvature bounds and a positive lower bound for $F$ on finite intervals. | `Spherical.finite_estimates` | [PaperFinite.lean](ChristoffelMinkowski/PaperFinite.lean) |
 
@@ -94,8 +94,8 @@ Let $s_0$ denote the initial support function and $\tilde s_\infty$ the support 
 
 $$
 p_k[\tilde s_\infty]=\gamma\varphi,\qquad
-\gamma=\frac{\displaystyle\int_{\mathbb S^n}s_0\,p_k[s_0]\,d\omega}
-{\displaystyle\int_{\mathbb S^n}\tilde s_\infty\,\varphi\,d\omega}.
+\gamma=\frac{\displaystyle\int_{\mathbb S^n}s_0\thinspace p_k[s_0]\thinspace d\omega}
+{\displaystyle\int_{\mathbb S^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
 $$
 
 The flow preserves $W_{n-k}$. Dilation of the centered limit by $\gamma^{-1/k}$ yields a solution of (1.1). For example, when $n=2$, $k=1$ and $\varphi=1$, the [unit sphere](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) is stationary with $p_1=2$. In this case the solution of (1.1) has radius $1/2$.
@@ -106,7 +106,9 @@ The proof at the end of §6 identifies all subsequential limits up to translatio
 
 ### 3. Conventions in §§4 and 6
 
-The elementary symmetric polynomials are unnormalized. Accordingly, the mixed-volume comparisons in Lemmas 4.2 and 4.3 include the factors $\binom{n}{j}$. In the proof of Lemma 6.2, the difference quotient acts on both products $vf$ and $vF$, in accordance with (6.1) and the calculation on p. 2388. The [proof guide](PROOFS.md) records these conventions and the order of the Hölder estimates.
+In the area-measure formula on p. 2376 and the mixed-volume comparisons of Lemmas 4.2 and 4.3, the normalized polynomials $p_j/\binom{n}{j}$ are implicit. Lean uses the sum $p_j$ displayed on p. 2376 and includes the binomial factors explicitly. See the [two normalizations](PROOFS.md#the-two-normalizations-of-area-measure).
+
+In the proof of Lemma 6.2, the difference quotient acts on both products $vf$ and $vF$, in accordance with (6.1) and the calculation on p. 2388. The [proof guide](PROOFS.md) records these conventions and the order of the Hölder estimates.
 
 ### 4. The strict and weak cases
 

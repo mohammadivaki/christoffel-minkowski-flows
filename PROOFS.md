@@ -32,8 +32,8 @@ For a support function $s$, write $p_k[s]$ for the unnormalized elementary symme
 $$
 p_k[\tilde s_\infty]=\gamma\varphi,\qquad
 \gamma=
-\frac{\displaystyle\int_{\mathbb S^n}s_0\,p_k[s_0]\,d\omega}
-     {\displaystyle\int_{\mathbb S^n}\tilde s_\infty\,\varphi\,d\omega}>0.
+\frac{\displaystyle\int_{\mathbb S^n}s_0\thinspace p_k[s_0]\thinspace d\omega}
+     {\displaystyle\int_{\mathbb S^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}>0.
 $$
 
 [PaperConservation](ChristoffelMinkowski/PaperConservation.lean) identifies the quotient in (6.6) with preservation of $W_{n-k}$. In particular the volume is constant for $k=n$. [PaperDilation](ChristoffelMinkowski/PaperDilation.lean) proves that the centered limit solves (1.1) exactly when $\gamma=1$. The embeddings
@@ -70,24 +70,25 @@ All radii are at least $1/4$. At $a$ they are all $1/4$. At $u,v$ with $u+v=a$ t
 
 ### The two normalizations of area measure
 
-We use the unnormalized $p_k$ of pp. 2373 and 2376 throughout (1.1), (1.4) and (6.6). With the Steiner polynomial and first variation convention on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
+In Lean, [`pk`](ChristoffelMinkowski/Radii.lean) denotes the sum $p_k$ displayed on p. 2376. The formula for the density of the area measure on the same page and the mixed-volume comparisons in Lemmas 4.2 and 4.3 implicitly use the normalized polynomial $p_k/\binom{n}{k}$. The two conventions agree for $k=n$. For $1\le k<n$ the difference is already apparent on a sphere of radius $R$. The sum is $\binom{n}{k}R^k$, whereas the upper and lower bounds in Lemma 4.3 both equal $R^k$.
+
+With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
 
 $$
-dS_{n-k}(K)=\binom nk^{-1}p_k[s_K]\,d\omega,\qquad
-\int_{\mathbb S^n}s_Kp_k[s_K]\,d\omega
-=(n+1)\binom nk W_{n-k}(K).
+dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega,\qquad
+\int_{\mathbb S^n}s_K p_k[s_K]\thinspace d\omega=(n+1)\binom{n}{k}W_{n-k}(K).
 $$
 
-Thus the density written on p. 2376 corresponds to multiplying the first variation measure by $\binom nk$. The same distinction occurs in the intermediate comparisons in Lemmas 4.2 and 4.3. If $0<a\le s\le b$, [MixedComparison](ChristoffelMinkowski/MixedComparison.lean) uses
+For $0<a\le s\le b$, [MixedComparison](ChristoffelMinkowski/MixedComparison.lean) proves
 
 $$
-\binom nj a^j\le\frac{1}{|\mathbb S^n|}\int_{\mathbb S^n}p_j[s]\,d\omega
-\le\binom nj b^j,\qquad
-\frac{1}{|\mathbb S^n|}\int_{\mathbb S^n}s\,p_k[s]\,d\omega
-\le\binom nk b^{k+1}.
+a^j\le\frac{1}{|\mathbb S^n|}\int_{\mathbb S^n}\frac{p_j[s]}{\binom{n}{j}}\thinspace d\omega
+\le b^j,\qquad
+\frac{1}{|\mathbb S^n|}\int_{\mathbb S^n}s\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega
+\le b^{k+1}.
 $$
 
-These factors affect the constants in the comparisons. The conclusions of the estimates and the normalization in (6.6) are unchanged.
+For fixed $\varphi$, dividing $p_k$ by $\binom{n}{k}$ in (1.4) multiplies the normal speed by $\binom{n}{k}^{1/k}$, which amounts to a constant change of time. In (6.6) the coefficient $\gamma$ is then divided by $\binom{n}{k}$. The dependence on the initial body remains. For instance, every sphere of radius $R$ is stationary for $\varphi=1$. With the normalized polynomial it solves (1.1) precisely when $R=1$.
 
 ## From the local problem to convergence
 
@@ -138,11 +139,11 @@ Section 2 cites Makowski for short-time existence. [Short.short_time](Christoffe
 
 The argument after (6.6) identifies every subsequential limit of the centered hypersurfaces. [CenteredConvergence](ChristoffelMinkowski/CenteredConvergence.lean) and [SmoothLabels](ChristoffelMinkowski/SmoothLabels.lean) express this result by smooth convergence of the inverse Gauss maps. The parameter there is the normal $u$. In (1.4) the parameter $y$ is fixed by the initial embedding, and $u=\nu_t(y)$ varies with time. The following additional argument is used only to control this change of parameters.
 
-Write $J(t)=\int_{\mathbb S^n}s_t\varphi\,d\omega$ and let $v_t$ be the normal velocity as a function of $u$. On the compact family constructed in §6, [StabilityFamily](ChristoffelMinkowski/StabilityFamily.lean) proves
+Write $J(t)=\int_{\mathbb S^n}s_t\varphi\thinspace d\omega$ and let $v_t$ be the normal velocity as a function of $u$. On the compact family constructed in §6, [StabilityFamily](ChristoffelMinkowski/StabilityFamily.lean) proves
 
 $$
 0\le J(t)-J(\infty)\le C\bigl(-J'(t)\bigr),\qquad
-\int_{\mathbb S^n}v_t^2\,d\omega\le M\bigl(-J'(t)\bigr).
+\int_{\mathbb S^n}v_t^2\thinspace d\omega\le M\bigl(-J'(t)\bigr).
 $$
 
 For the first inequality, [StabilityGap](ChristoffelMinkowski/StabilityGap.lean) and [StabilityPairing](ChristoffelMinkowski/StabilityPairing.lean) quantify the equality case of the Newton tensor comparison. [TraceControl](ChristoffelMinkowski/TraceControl.lean) applies the spherical Poincaré inequality to the difference of the inverse Gauss maps after a translation. [StabilityScale](ChristoffelMinkowski/StabilityScale.lean) uses conservation of the mixed integral. The comparison density is $\mu(t)^{-k}\varphi$, obtained by dilating the limit in (6.6). [StabilityPower](ChristoffelMinkowski/StabilityPower.lean) estimates both squared differences, of the densities and of their negative powers, by the dissipation in Lemma 4.1.
@@ -150,7 +151,7 @@ For the first inequality, [StabilityGap](ChristoffelMinkowski/StabilityGap.lean)
 [StabilityTime](ChristoffelMinkowski/StabilityTime.lean) first proves exponential decay of $J(t)-J(\infty)$. The uniform Lipschitz bound for $J'$ in [SpeedRegularity](ChristoffelMinkowski/SpeedRegularity.lean) then implies exponential decay of the squared $L^2$ norm of $v_t$. [DecayInterpolation](ChristoffelMinkowski/DecayInterpolation.lean) passes to all spatial derivatives. If $G_t$ denotes the inverse Gauss map, the tangential part of (1.4) reads
 
 $$
-DG_t(\nu_t(y))\,\partial_t\nu_t(y)=-\bar\nabla v_t(\nu_t(y)).
+DG_t(\nu_t(y))\thinspace \partial_t\nu_t(y)=-\bar\nabla v_t(\nu_t(y)).
 $$
 
 [NormalDrift](ChristoffelMinkowski/NormalDrift.lean), [NormalLimit](ChristoffelMinkowski/NormalLimit.lean) and [LabelComposition](ChristoffelMinkowski/LabelComposition.lean) prove smooth convergence of the normal maps to a diffeomorphism and pass to the compositions. [FixedLabels](ChristoffelMinkowski/FixedLabels.lean) concludes the proof with $y$ fixed. The definition [`Paper.CenteredLimit`](ChristoffelMinkowski/PaperDilation.lean) requires uniform convergence of the spatial derivatives of every order, computed on extensions constant along rays.
@@ -170,21 +171,28 @@ For $1\le k<n$ this proof applies Theorem 1.1 to the unit sphere along the stric
 [Steiner](ChristoffelMinkowski/Steiner.lean) fixes the translation of each solution. [GuanMaSecond](ChristoffelMinkowski/GuanMaSecond.lean) proves uniform estimates through order two. [GuanMaFamily](ChristoffelMinkowski/GuanMaFamily.lean) proves the higher derivative bounds along the family of Lemma 7.1. The proof uses the interior estimates for a single equation in Euclidean space. Write $a=(\tau,z_\tau)$ and set
 
 $$
-u_a(x,w)=\|x\|s_\tau(x/\|x\|)+\langle a,w\rangle .
+u_a(x,w)=\lVert x\rVert s_\tau(x/\lVert x\rVert)+\langle a,w\rangle .
 $$
 
-By [ConeSupport](ChristoffelMinkowski/ConeSupport.lean), [ProductSupport](ChristoffelMinkowski/ProductSupport.lean) and [HessianDensity](ChristoffelMinkowski/HessianDensity.lean), the nonzero eigenvalues of $D^2u_a$ are $r_i/\|x\|$. The remaining eigenvalues vanish. Since $D_wu_a=a$, the right hand side can be written as a fixed smooth function of $x$ and $D_wu_a$. [NewtonParabolic](ChristoffelMinkowski/NewtonParabolic.lean) proves ellipticity and concavity on the required sets. [EllipticInterior](ChristoffelMinkowski/EllipticInterior.lean) applies the parabolic Evans–Krylov and Schauder estimates to the stationary functions $u_a$ on the time interval $(0,1]$. [EllipticBounds](ChristoffelMinkowski/EllipticBounds.lean) verifies the compactness hypotheses. Restriction to $w=0$ and $\|x\|=1$ yields bounds for every spatial derivative of the supports.
+By [ConeSupport](ChristoffelMinkowski/ConeSupport.lean), [ProductSupport](ChristoffelMinkowski/ProductSupport.lean) and [HessianDensity](ChristoffelMinkowski/HessianDensity.lean), the nonzero eigenvalues of $D^2u_a$ are $r_i/\lVert x\rVert$. The remaining eigenvalues vanish. Since $D_wu_a=a$, the right-hand side can be written as a fixed smooth function of $x$ and $D_wu_a$. [NewtonParabolic](ChristoffelMinkowski/NewtonParabolic.lean) proves ellipticity and concavity on the required sets. [EllipticInterior](ChristoffelMinkowski/EllipticInterior.lean) applies the parabolic Evans–Krylov and Schauder estimates to the stationary functions $u_a$ on the time interval $(0,1]$. [EllipticBounds](ChristoffelMinkowski/EllipticBounds.lean) verifies the compactness hypotheses. Restriction to $w=0$ and $\lVert x\rVert=1$ yields bounds for every spatial derivative of the supports.
 
-The application of Guan and Ma in §7 is unchanged. For the cited full-rank theorem the project includes a direct proof. First, the [Minkowski identities](ChristoffelMinkowski/MinkowskiIdentity.lean)
+The proof of the constant rank theorem of Guan and Ma for the limiting support function begins with the [Minkowski identities](ChristoffelMinkowski/MinkowskiIdentity.lean)
 
 $$
-(n-l)\int_{\mathbb S^n}s\,p_l\,d\omega
-=(l+1)\int_{\mathbb S^n}p_{l+1}\,d\omega
+(n-\ell)\int_{\mathbb S^n}s\thinspace p_\ell\thinspace d\omega
+=(\ell+1)\int_{\mathbb S^n}p_{\ell+1}\thinspace d\omega,\qquad 0\le\ell < n.
 $$
 
-imply strict positivity of all radii at some point. [GuanMaVariation](ChristoffelMinkowski/GuanMaVariation.lean) varies a least eigenvector along geodesics. [GuanMaInverse](ChristoffelMinkowski/GuanMaInverse.lean) and [GuanMaError](ChristoffelMinkowski/GuanMaError.lean) control the quadratic terms at a contact point. The [spherical cap barrier](ChristoffelMinkowski/GuanMaBarrier.lean) and [GuanMa.constant_rank](ChristoffelMinkowski/GuanMaFullRank.lean) exclude any zero of the least principal radius.
+In the normalization used in Lemmas 4.2 and 4.3 these identities read
 
-[GaussEmbedding](ChristoffelMinkowski/GaussEmbedding.lean) reconstructs the smooth strictly convex hypersurface, its outward normal and the differential of its inverse Gauss map. The eigenvalues of that differential are the prescribed principal radii.
+$$
+\int_{\mathbb S^n}s\frac{p_\ell}{\binom{n}{\ell}}\thinspace d\omega
+=\int_{\mathbb S^n}\frac{p_{\ell+1}}{\binom{n}{\ell+1}}\thinspace d\omega.
+$$
+
+Since $s>0$ after translation and the radii are nonnegative, iteration from $p_0=1$ shows that the integral of $p_n$ is positive. Hence all the radii are positive at some point. [GuanMaVariation](ChristoffelMinkowski/GuanMaVariation.lean) varies an eigenvector corresponding to the least principal radius along geodesics. [GuanMaInverse](ChristoffelMinkowski/GuanMaInverse.lean) and [GuanMaError](ChristoffelMinkowski/GuanMaError.lean) control the quadratic terms at a contact point. The [spherical cap barrier](ChristoffelMinkowski/GuanMaBarrier.lean) and [GuanMa.constant_rank](ChristoffelMinkowski/GuanMaFullRank.lean) exclude any zero of the least principal radius.
+
+[GaussEmbedding](ChristoffelMinkowski/GaussEmbedding.lean) reconstructs the smooth strictly convex hypersurface, its outward normal and the differential of its inverse Gauss map. The eigenvalues of that differential are the principal radii, whose $k$th elementary symmetric function is $\varphi$.
 
 [PaperCorollary](ChristoffelMinkowski/PaperCorollary.lean) centers the solution by its centroid. The equality case of (1.5) shows that every convex body of nonempty interior with the same area measure is a translate of this smooth, strictly convex solution.
 
