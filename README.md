@@ -11,17 +11,21 @@ This repository contains a Lean 4 formalization of [Christoffel–Minkowski flow
 
 ### Theorem 1.1 and the normalization in (6.6)
 
-Page 2376 defines $p_k$ as the elementary symmetric sum of degree $k$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). Write $p_k[s]=p_k(\bar\nabla^2s+s\bar g)$ and let $s_0$ and $\tilde s_\infty$ denote the support functions of the initial body and the centered limit. Lemma 4.1 and (6.6) give
+The paragraph preceding Theorem 1.1 describes the fixed points of (1.4) as solutions of the Christoffel–Minkowski problem. Conservation of $W_{n-k}$ fixes the scale in (6.6).
+
+Let $s_0$ and $\tilde{s}_{\infty}$ denote the support functions of the initial body and the centered limit, respectively. With $p_k[s]=p_k(\bar{\nabla}^2s+s\bar{g})$, Lemma 4.1 and (6.6) yield
 
 $$
 p_k[\tilde s_\infty]=\gamma\varphi,\quad \gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
 $$
 
-Thus the centered limit solves (1.1) exactly when $\gamma=1$. In general, [dilating the limit](ChristoffelMinkowski/PaperDilation.lean) by $\gamma^{-1/k}$ gives a solution of (1.1). For example, when $n=2$, $k=1$ and $\varphi=1$, the [unit sphere](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) is stationary with $p_1=2$. In this case the solution of (1.1) has radius $1/2$.
+Since $p_k$ is homogeneous of degree $k$, the support function $\gamma^{-1/k}\tilde{s}_{\infty}$ [solves (1.1)](ChristoffelMinkowski/PaperDilation.lean).
 
 ### Area measures and the comparisons in Lemmas 4.2 and 4.3
 
-For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$. With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
+Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$.
+
+With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
 
 $$
 dS_{n-k}(K)=\frac{p_k[s_K]}{\binom{n}{k}}\thinspace d\omega,
@@ -135,7 +139,7 @@ The datum $\varphi$ is smooth and positive and satisfies (1.2) and (1.3). The [r
 
 `Spherical.flow_uniqueness` compares the supports along the segment joining them. [FamilyVariation](ChristoffelMinkowski/FamilyVariation.lean) and [SegmentVariation](ChristoffelMinkowski/SegmentVariation.lean) use the symmetry in §4 to control the difference of multipliers by the uniform distance between supports. [SegmentComparison](ChristoffelMinkowski/SegmentComparison.lean) applies the maximum principle. [LabelUniqueness](ChristoffelMinkowski/LabelUniqueness.lean) then proves equality with the initial labels fixed.
 
-[PaperConservation](ChristoffelMinkowski/PaperConservation.lean) identifies the quotient in (6.6) with preservation of $W_{n-k}$. In particular the volume is constant for $k=n$. [PaperDilation](ChristoffelMinkowski/PaperDilation.lean) proves that the centered limit solves (1.1) exactly when $\gamma=1$. The embeddings
+[PaperConservation](ChristoffelMinkowski/PaperConservation.lean) proves conservation of $W_{n-k}$, in particular of the volume when $k=n$. By [PaperDilation](ChristoffelMinkowski/PaperDilation.lean), the embeddings
 
 <p align="center">$\displaystyle y\longmapsto\gamma^{-1/k}\bigl(x(t,y)-C(K_t)\bigr)$</p>
 
@@ -145,7 +149,7 @@ converge smoothly to an embedding with the prescribed density $\varphi$. The dil
 
 <p align="center">$\displaystyle \gamma=\left(\frac{W_{n-k}(K_0)}{W_{n-k}(K_\varphi)}\right)^{k/(k+1)}.$</p>
 
-For a stationary sphere of radius $a$ and constant datum $b>0$, [Round.scale_eq](ChristoffelMinkowski/Supplement/Round.lean) computes $\gamma=\binom{n}{k} a^k/b$. For $n=2$, $k=1$, $\varphi=1$ the unit inclusion has $p_1=2$, zero normal velocity and zero centroid. Its limit has radius one. The solution with the prescribed density has radius $1/2$. The [supplement](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) verifies the hypotheses and the normal motion, and excludes an unscaled limit for the supports, the original labels and the inverse Gauss parametrization. The theorem `StationaryEmbedding.unscaled_statement_false` proves the incompatibility of uniqueness of the motion with even pointwise convergence to a solution for the unchanged datum in this example. The example uses no local existence or uniqueness hypothesis.
+For a stationary sphere of radius $a$ and constant datum $b> 0$, [Round.scale_eq](ChristoffelMinkowski/Supplement/Round.lean) yields $\gamma=\binom{n}{k}a^k/b$. The [unit sphere](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) illustrates the dilation for $n=2$, $k=1$ and $b=1$.
 
 </details>
 
@@ -178,7 +182,7 @@ For $0<a\le s\le b$, [MixedComparison](ChristoffelMinkowski/MixedComparison.lean
 
 <p align="center">$\displaystyle \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}s\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega \le b^{k+1}.$</p>
 
-For fixed $\varphi$, dividing $p_k$ by $\binom{n}{k}$ in (1.4) multiplies the normal speed by $\binom{n}{k}^{1/k}$, which amounts to a constant change of time. In (6.6) the coefficient $\gamma$ is then divided by $\binom{n}{k}$. The dependence on the initial body remains. For instance, every sphere of radius $R$ is stationary for $\varphi=1$. With the normalized polynomial it solves (1.1) precisely when $R=1$.
+For fixed $\varphi$, dividing $p_k$ by $\binom{n}{k}$ in (1.4) multiplies the normal speed by $\binom{n}{k}^{1/k}$, which amounts to a constant change of time. In (6.6) the coefficient $\gamma$ is then divided by $\binom{n}{k}$.
 
 </details>
 
@@ -228,7 +232,7 @@ The following statements collect the estimates and specify the dependence of the
 - [Lemmas 6.4–6.5](ChristoffelMinkowski/PaperGlobal.lean). A uniform positive lower bound for $F$ and uniform smooth estimates after centering. `Spherical.lemma_6_4`, `Spherical.lemma_6_5`.
 - [End of §6](ChristoffelMinkowski/StrictTheorem.lean). Smooth convergence of the centered hypersurfaces in the inverse Gauss parametrization. `Spherical.theorem_1_1`.
 - [Eq. (6.6)](ChristoffelMinkowski/PaperLimit.lean). Uniqueness of the centered body and $\gamma$ at fixed $W_{n-k}$. `Paper.unique_limit_6_6`.
-- [Eqs. (6.6) and (1.1)](ChristoffelMinkowski/PaperDilation.lean). Dilation by $\gamma^{-1/k}$ and the criterion $\gamma=1$ for the unscaled limit. `Paper.scale_limit`, `Paper.original_density_iff`.
+- [Eqs. (6.6) and (1.1)](ChristoffelMinkowski/PaperDilation.lean). Passage from (6.6) to (1.1) by dilation. `Paper.scale_limit`, `Paper.original_density_iff`.
 
 **Lemmas 6.1 and 6.2.** [RadialRegularity](ChristoffelMinkowski/RadialRegularity.lean) derives the linear equation in radial coordinates. [Bellman](ChristoffelMinkowski/Bellman.lean) takes the infimum of affine supporting functions. [Regularity](ChristoffelMinkowski/Regularity.lean) computes the difference quotients of $vf$ and $vF(A)$. [IntegralCoordinates](ChristoffelMinkowski/IntegralCoordinates.lean) and [Schauder](ChristoffelMinkowski/Schauder.lean) control both integrals in $\mu$ and combine the Hölder estimates.
 
