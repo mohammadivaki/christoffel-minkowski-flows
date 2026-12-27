@@ -1,0 +1,167 @@
+paper:
+  title: "Christoffel–Minkowski flows"
+  authors:
+    - "Paul Bryan"
+    - "Mohammad N. Ivaki"
+    - "Julian Scheuer"
+  arxiv_id: "2005.14680"
+  journal: "Transactions of the American Mathematical Society"
+  volume: 376
+  issue: 4
+  pages: "2373–2393"
+  year: 2023
+  doi: "10.1090/tran/8683"
+
+formalization:
+  lean_version: "leanprover/lean4:v4.37.0"
+  paperlib_rev: "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+  tauceti_rev: "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  mathlib_rev: "v4.37.0"
+  library: "ChristoffelMinkowski"
+  library_modules: 548
+  source_lines: 73726
+  main_theorems: 6719
+  supplementary_theorems: 153
+  sorry_count: 0
+  admit_count: 0
+  custom_axioms: []
+  axioms_used:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  verification_command: "lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement && lake env lean Verify.lean && lake env lean VerifyStrict.lean && lake env lean VerifySupplement.lean"
+
+results:
+  - paper_ref: "Theorem 1.1"
+    declarations:
+      - "ChristoffelMinkowski.Paper.theorem_1_1_normalized"
+      - "ChristoffelMinkowski.Paper.existsUnique_equation"
+    file: "ChristoffelMinkowski/PaperResult.lean"
+  - paper_ref: "Corollary 1.2"
+    declarations:
+      - "ChristoffelMinkowski.Paper.corollary_1_2"
+    file: "ChristoffelMinkowski/Statements.lean"
+  - paper_ref: "Corollary 1.2, area measures"
+    declarations:
+      - "ChristoffelMinkowski.Paper.corollary_1_2_centered"
+      - "ChristoffelMinkowski.Paper.corollary_1_2_measure"
+    file: "ChristoffelMinkowski/PaperCorollary.lean"
+  - paper_ref: "§1, quermassintegrals"
+    declarations:
+      - "ChristoffelMinkowski.Introduction.parallel_volume_derivative"
+      - "ChristoffelMinkowski.Introduction.quermass_measure"
+    file: "ChristoffelMinkowski/Quermass.lean"
+  - paper_ref: "Eq. (1.5)"
+    declarations:
+      - "ChristoffelMinkowski.Introduction.minimum_1_5"
+      - "ChristoffelMinkowski.Introduction.solution_translate"
+    file: "ChristoffelMinkowski/MixedMinimum.lean"
+  - paper_ref: "Eqs. (1.6)–(1.7)"
+    declarations:
+      - "ChristoffelMinkowski.Introduction.minkowski_iff"
+    file: "ChristoffelMinkowski/SurfaceMeasure.lean"
+  - paper_ref: "§1, Zhang’s theorem"
+    declarations:
+      - "ChristoffelMinkowski.Zhang.zhang_6_8"
+    file: "ChristoffelMinkowski/Zhang.lean"
+  - paper_ref: "§1, condition (2)"
+    declarations:
+      - "ChristoffelMinkowski.Paper.guan_ma_not_necessary"
+    file: "ChristoffelMinkowski/Nonnecessity.lean"
+  - paper_ref: "§2, Gauss equation"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.gauss_equation"
+    file: "ChristoffelMinkowski/GaussEquation.lean"
+  - paper_ref: "Lemma 2.1"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.lemma_2_1"
+      - "ChristoffelMinkowski.Spherical.lemma_2_1_initial"
+    file: "ChristoffelMinkowski/EndpointEvolution.lean"
+  - paper_ref: "Proposition 3.1"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.finite_pinching"
+    file: "ChristoffelMinkowski/FinitePinching.lean"
+  - paper_ref: "Remark 3.2"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.remark_3_2"
+    file: "ChristoffelMinkowski/GeneralPinching.lean"
+  - paper_ref: "Remark 3.3"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.remark_3_3"
+    file: "ChristoffelMinkowski/EndpointConvex.lean"
+  - paper_ref: "Lemma 4.1"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.lemma_4_1"
+      - "ChristoffelMinkowski.Spherical.stationary_motion"
+    file: "ChristoffelMinkowski/PaperMonotonicity.lean"
+  - paper_ref: "Lemmas 4.2–4.3"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.finite_size"
+    file: "ChristoffelMinkowski/FiniteSize.lean"
+  - paper_ref: "Lemmas 5.1–5.3"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.finite_estimates"
+    file: "ChristoffelMinkowski/PaperFinite.lean"
+  - paper_ref: "Short-time existence"
+    declarations:
+      - "ChristoffelMinkowski.Short.short_time"
+    file: "ChristoffelMinkowski/ShortExistence.lean"
+  - paper_ref: "Lemmas 6.1–6.2"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.lemma_6_1"
+      - "ChristoffelMinkowski.Spherical.lemma_6_2"
+    file: "ChristoffelMinkowski/FullInterval.lean"
+  - paper_ref: "Proposition 6.3"
+    declarations:
+      - "ChristoffelMinkowski.Continuation.proposition_6_3"
+    file: "ChristoffelMinkowski/Continuation.lean"
+  - paper_ref: "Eq. (6.5)"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.equation_6_5"
+    file: "ChristoffelMinkowski/LocalMaximum.lean"
+  - paper_ref: "Lemmas 6.4–6.5"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.lemma_6_4"
+      - "ChristoffelMinkowski.Spherical.lemma_6_5"
+    file: "ChristoffelMinkowski/PaperGlobal.lean"
+  - paper_ref: "End of §6"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.theorem_1_1"
+    file: "ChristoffelMinkowski/StrictTheorem.lean"
+  - paper_ref: "Eq. (6.6)"
+    declarations:
+      - "ChristoffelMinkowski.Paper.unique_limit_6_6"
+    file: "ChristoffelMinkowski/PaperLimit.lean"
+  - paper_ref: "Eqs. (6.6) and (1.1)"
+    declarations:
+      - "ChristoffelMinkowski.Paper.scale_limit"
+      - "ChristoffelMinkowski.Paper.original_density_iff"
+    file: "ChristoffelMinkowski/PaperDilation.lean"
+  - paper_ref: "Original parametrization"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.theorem_1_1_fixed_labels"
+    file: "ChristoffelMinkowski/FixedLabels.lean"
+  - paper_ref: "Lemma 7.1"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.lemma_7_1"
+    file: "ChristoffelMinkowski/LemmaSeven.lean"
+  - paper_ref: "Lemma 7.1, minimization"
+    declarations:
+      - "ChristoffelMinkowski.Paper.lemma_7_1_closed"
+    file: "ChristoffelMinkowski/ClosedEntropy.lean"
+  - paper_ref: "§1, condition (3)"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.continuous_homotopy"
+    file: "ChristoffelMinkowski/FullHomotopy.lean"
+  - paper_ref: "§7, uniform estimates"
+    declarations:
+      - "ChristoffelMinkowski.Paper.section_7_estimates"
+    file: "ChristoffelMinkowski/UniformHomotopy.lean"
+  - paper_ref: "§7, Guan–Ma"
+    declarations:
+      - "ChristoffelMinkowski.GuanMa.constant_rank"
+    file: "ChristoffelMinkowski/GuanMaFullRank.lean"
+  - paper_ref: "Proof of Corollary 1.2"
+    declarations:
+      - "ChristoffelMinkowski.Spherical.weak_case_from_strict"
+    file: "ChristoffelMinkowski/GuanMaFamily.lean"

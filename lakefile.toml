@@ -1,0 +1,27 @@
+name = "christoffel_minkowski_flows"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ChristoffelMinkowski"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "ChristoffelMinkowski"
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "Vendor"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "Vendor"
+leanOptions = { maxSynthPendingDepth = 3 }
