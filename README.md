@@ -93,9 +93,12 @@ The declarations below belong to the namespace `ChristoffelMinkowski`. Equation 
 Let $s_0$ denote the initial support function and $\tilde s_\infty$ the support function of the centered limit. With $p_k[s]=p_k(\bar\nabla^2s+s\bar g)$, Lemma 4.1 and (6.6) yield
 
 $$
-p_k[\tilde s_\infty]=\gamma\varphi,\qquad
-\gamma=\frac{\displaystyle\int_{\mathbb S^n}s_0\thinspace p_k[s_0]\thinspace d\omega}
-{\displaystyle\int_{\mathbb S^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
+p_k[\tilde s_\infty]=\gamma\varphi,
+$$
+
+$$
+\gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}
+{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
 $$
 
 The flow preserves $W_{n-k}$. Dilation of the centered limit by $\gamma^{-1/k}$ yields a solution of (1.1). For example, when $n=2$, $k=1$ and $\varphi=1$, the [unit sphere](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) is stationary with $p_1=2$. In this case the solution of (1.1) has radius $1/2$.
@@ -104,11 +107,35 @@ The flow preserves $W_{n-k}$. Dilation of the centered limit by $\gamma^{-1/k}$ 
 
 The proof at the end of §6 identifies all subsequential limits up to translation. The centroid fixes the translation. [StrictTheorem.lean](ChristoffelMinkowski/StrictTheorem.lean) proves smooth convergence in the inverse Gauss parametrization. The additional argument in [FixedLabels.lean](ChristoffelMinkowski/FixedLabels.lean) uses decay of the normal speed to prove smooth convergence with the original labels in (1.4).
 
-### 3. Conventions in §§4 and 6
+### 3. The comparisons in §4 and the difference quotient in §6
 
-In the area-measure formula on p. 2376 and the mixed-volume comparisons of Lemmas 4.2 and 4.3, the normalized polynomials $p_j/\binom{n}{j}$ are implicit. Lean uses the sum $p_j$ displayed on p. 2376 and includes the binomial factors explicitly. See the [two normalizations](PROOFS.md#the-two-normalizations-of-area-measure).
+Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this definition in [`pk`](ChristoffelMinkowski/Radii.lean).
 
-In the proof of Lemma 6.2, the difference quotient acts on both products $vf$ and $vF$, in accordance with (6.1) and the calculation on p. 2388. The [proof guide](PROOFS.md) records these conventions and the order of the Hölder estimates.
+Let $\tilde s$ be the support function with the centroid as origin. Write $a=\min\tilde s$, $b=\max\tilde s$ and $p_j=p_j[\tilde s]$. With this convention the comparison in Lemma 4.2 reads
+
+$$
+\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\tilde s p_k\thinspace d\omega
+\le \binom{n}{k}b^{k+1}.
+$$
+
+The bounds in Lemma 4.3 follow by taking $j=k-1$ and $j=k$ in the inequalities
+
+$$
+\binom{n}{j}a^j
+\le \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}p_j\thinspace d\omega
+\le \binom{n}{j}b^j.
+$$
+
+See [MixedComparison.lean](ChristoffelMinkowski/MixedComparison.lean) and the [area-measure formula](PROOFS.md#the-two-normalizations-of-area-measure).
+
+In Lemma 6.2, let $\xi$ denote the local coordinates and $\delta_\tau$ the difference quotient in the direction $e_\ell$. Equation (6.1) reads $\partial_t\rho=v(\mu(t)f(\nu)-F(A))$. The multiplier $\mu(t)$ is independent of $\xi$, whereas $v$ depends on $\xi$. Thus the last display on p. 2387 should read
+
+$$
+\partial_t\delta_\tau\rho
+=\mu(t)\delta_\tau(vf)-\delta_\tau(vF).
+$$
+
+The factor $v$ is evaluated at each of the two points. This accounts for the term containing $\partial_{\xi_\ell}v$ in the first calculation on p. 2388. See [the calculation in Lean](PROOFS.md#the-difference-quotient-in-lemma-62).
 
 ### 4. The strict and weak cases
 
