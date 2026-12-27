@@ -192,7 +192,7 @@ $$
 
 Since $s>0$ after translation and the radii are nonnegative, iteration from $p_0=1$ shows that the integral of $p_n$ is positive. Hence all the radii are positive at some point. [GuanMaVariation](ChristoffelMinkowski/GuanMaVariation.lean) varies an eigenvector corresponding to the least principal radius along geodesics. [GuanMaInverse](ChristoffelMinkowski/GuanMaInverse.lean) and [GuanMaError](ChristoffelMinkowski/GuanMaError.lean) control the quadratic terms at a contact point. The [spherical cap barrier](ChristoffelMinkowski/GuanMaBarrier.lean) and [GuanMa.constant_rank](ChristoffelMinkowski/GuanMaFullRank.lean) exclude any zero of the least principal radius.
 
-[GaussEmbedding](ChristoffelMinkowski/GaussEmbedding.lean) reconstructs the smooth strictly convex hypersurface, its outward normal and the differential of its inverse Gauss map. The eigenvalues of that differential are the principal radii, whose $k$th elementary symmetric function is $\varphi$.
+[GaussEmbedding](ChristoffelMinkowski/GaussEmbedding.lean) reconstructs the smooth strictly convex hypersurface, its outward normal and the differential of its inverse Gauss map. Its eigenvalues are the principal radii $r_1,\ldots,r_n$ and satisfy $p_k(r_1,\ldots,r_n)=\varphi$.
 
 [PaperCorollary](ChristoffelMinkowski/PaperCorollary.lean) centers the solution by its centroid. The equality case of (1.5) shows that every convex body of nonempty interior with the same area measure is a translate of this smooth, strictly convex solution.
 
