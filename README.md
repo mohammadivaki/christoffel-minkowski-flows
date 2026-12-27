@@ -53,26 +53,24 @@ $$
 
 ### The difference quotient in Lemma 6.2
 
-In a fixed coordinate chart set $\xi_0=\xi$ and $\xi_1=\xi+\tau e_\ell$, with $\tau\ne 0$. Write $q_i=q(t,\xi_i)$ for any function $q$ and $\delta_\tau q=(q_1-q_0)/\tau$. At the two points, (6.1) reads
+In the last equation on p. 2387, the factor $v$ is printed outside the spatial difference quotient,
 
 $$
-\partial_t\rho_i=v_i\bigl(\mu(t)f_i-F_i\bigr),
+\partial_t\delta_{\tau}\rho=\bigl[\delta_{\tau}(\mu f-F(A))\bigr]v.
 $$
 
-where $f_i=f(\nu_i)$ and $F_i=F(A_i)$. The multiplier $\mu(t)$ is independent of $\xi$. Subtracting these equations and dividing by $\tau$, we obtain
+The equation should be
 
 $$
-\partial_t\delta_\tau\rho
-=\mu(t)\delta_\tau(vf)-\delta_\tau(vF).
+\begin{aligned}
+\partial_t\delta_{\tau}\rho&=\delta_{\tau}\bigl((\mu f-F(A))v\bigr)\\
+&=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF(A)).
+\end{aligned}
 $$
 
-In the last display on p. 2387 a single $v$ appears outside the difference. Since $v^2=1+\rho^{-2}|\bar\nabla\rho|^2$, its values at the two points can differ. In particular,
+In (6.1), the factor $v$ depends on the spatial variable $\xi$, whereas $\mu$ depends only on $t$.
 
-$$
-\delta_\tau(vF)=\frac{v_1 F_1-v_0 F_0}{\tau}.
-$$
-
-The same formula holds with $f$ in place of $F$. The first calculation on p. 2388 uses both values of $v$. Differentiating the first factor of the product $vF$ accounts for the term containing $\partial_{\xi_\ell}v$. See [`Regularity.SegmentData.quotient` and `Regularity.difference_equation`](ChristoffelMinkowski/Regularity.lean).
+The placement of $v$ on p. 2387 is a typographical error. The proof continues with the correct equation on p. 2388. The first calculation expands $\delta_{\tau}(vF(A))$ and includes the term involving $\partial v/\partial\xi^{\ell}$. The spatial $C^2$ estimates for $\rho$ and the bound for $\mu$ control $\mu(t)\delta_{\tau}(vf)$, which is included in $\Psi_1$.
 
 ### Smooth convergence and the choice of parameters
 
@@ -237,7 +235,7 @@ The following statements collect the estimates and specify the dependence of the
 - [Eq. (6.6)](ChristoffelMinkowski/PaperLimit.lean). Uniqueness of the centered body and $\gamma$ at fixed $W_{n-k}$. `Paper.unique_limit_6_6`.
 - [Eqs. (6.6) and (1.1)](ChristoffelMinkowski/PaperDilation.lean). Dilation by $\gamma^{-1/k}$ and the criterion $\gamma=1$ for the unscaled limit. `Paper.scale_limit`, `Paper.original_density_iff`.
 
-**Lemmas 6.1 and 6.2.** [RadialRegularity](ChristoffelMinkowski/RadialRegularity.lean) derives the linear equation in radial coordinates. [Bellman](ChristoffelMinkowski/Bellman.lean) takes the infimum of affine supporting functions. [Regularity](ChristoffelMinkowski/Regularity.lean) evaluates the difference quotient of $vF$. [IntegralCoordinates](ChristoffelMinkowski/IntegralCoordinates.lean) and [Schauder](ChristoffelMinkowski/Schauder.lean) control both integrals in $\mu$ and combine the Hölder estimates.
+**Lemmas 6.1 and 6.2.** [RadialRegularity](ChristoffelMinkowski/RadialRegularity.lean) derives the linear equation in radial coordinates. [Bellman](ChristoffelMinkowski/Bellman.lean) takes the infimum of affine supporting functions. [Regularity](ChristoffelMinkowski/Regularity.lean) computes the difference quotients of $vf$ and $vF(A)$. [IntegralCoordinates](ChristoffelMinkowski/IntegralCoordinates.lean) and [Schauder](ChristoffelMinkowski/Schauder.lean) control both integrals in $\mu$ and combine the Hölder estimates.
 
 **Proposition 6.3.** [Patching](ChristoffelMinkowski/Patching.lean) joins compatible solutions on overlapping intervals. [Continuation](ChristoffelMinkowski/Continuation.lean) restarts the solution before a possible finite endpoint. The uniform time of existence contradicts finiteness of the maximal time.
 
@@ -266,11 +264,11 @@ Section 2 cites Makowski for short-time existence. [Short.short_time](Christoffe
 
 #### The calculation on p. 2388
 
-For the [difference quotient in Lemma 6.2](#the-difference-quotient-in-lemma-62) set $A_s=(1-s)A_0+sA_1$. To compute $\delta_\tau(vF)$, differentiate
+For the [difference quotient in Lemma 6.2](#the-difference-quotient-in-lemma-62), let $A_0=A(t,\xi)$ and $A_1=A(t,\xi+\tau e_{\ell})$. Set $A_s=(1-s)A_0+sA_1$. To compute $\delta_{\tau}(vF(A))$, we differentiate
 
-<p align="center">$\displaystyle v(t,\xi+s\tau e_\ell)F(A_s)$</p>
+<p align="center">$\displaystyle v(t,\xi+s\tau e_{\ell})F(A_s)$</p>
 
-with respect to $s$. Differentiation of the first factor accounts for the integral involving $\partial_{\xi_\ell}v$. Differentiation of the second factor yields the coefficient of $\delta_\tau A$. In [Regularity.lean](ChristoffelMinkowski/Regularity.lean), `Regularity.SegmentData.quotient` proves this decomposition and `Regularity.difference_equation` applies it to the equation for $\delta_\tau\rho$.
+with respect to $s$. Differentiating the first factor yields the integral involving $\partial v/\partial\xi^{\ell}$. Differentiating the second yields the coefficient of $\delta_{\tau}A$. In Lean, [`Regularity.SegmentData.quotient`](ChristoffelMinkowski/Regularity.lean#L85-L88) proves the decomposition of $\delta_{\tau}(vF(A))$, and [`Regularity.difference_equation`](ChristoffelMinkowski/Regularity.lean#L112-L119) includes the term $\mu(t)\delta_{\tau}(vf)$.
 
 </details>
 
