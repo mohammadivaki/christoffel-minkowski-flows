@@ -9,18 +9,6 @@ This repository contains a Lean 4 formalization of [Christoffel–Minkowski flow
 
 ## Comments on the paper
 
-### Theorem 1.1 and the normalization in (6.6)
-
-The paragraph preceding Theorem 1.1 describes the fixed points of (1.4) as solutions of the Christoffel–Minkowski problem. Conservation of $W_{n-k}$ fixes the scale in (6.6).
-
-Let $s_0$ and $\tilde{s}_{\infty}$ denote the support functions of the initial body and the centered limit, respectively. With $p_k[s]=p_k(\bar{\nabla}^2s+s\bar{g})$, Lemma 4.1 and (6.6) yield
-
-$$
-p_k[\tilde s_\infty]=\gamma\varphi,\quad \gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.
-$$
-
-Since $p_k$ is homogeneous of degree $k$, the support function $\gamma^{-1/k}\tilde{s}_{\infty}$ [solves (1.1)](ChristoffelMinkowski/PaperDilation.lean).
-
 ### Area measures and the comparisons in Lemmas 4.2 and 4.3
 
 Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$.
@@ -139,7 +127,13 @@ The datum $\varphi$ is smooth and positive and satisfies (1.2) and (1.3). The [r
 
 `Spherical.flow_uniqueness` compares the supports along the segment joining them. [FamilyVariation](ChristoffelMinkowski/FamilyVariation.lean) and [SegmentVariation](ChristoffelMinkowski/SegmentVariation.lean) use the symmetry in §4 to control the difference of multipliers by the uniform distance between supports. [SegmentComparison](ChristoffelMinkowski/SegmentComparison.lean) applies the maximum principle. [LabelUniqueness](ChristoffelMinkowski/LabelUniqueness.lean) then proves equality with the initial labels fixed.
 
-[PaperConservation](ChristoffelMinkowski/PaperConservation.lean) proves conservation of $W_{n-k}$, in particular of the volume when $k=n$. By [PaperDilation](ChristoffelMinkowski/PaperDilation.lean), the embeddings
+The paragraph preceding Theorem 1.1 describes the fixed points of (1.4) as solutions of the Christoffel–Minkowski problem. [Conservation](ChristoffelMinkowski/PaperConservation.lean) of $W_{n-k}$ fixes the scale in (6.6). For $k=n$, the flow preserves volume.
+
+Let $s_0$ and $\tilde{s}_{\infty}$ denote the support functions of the initial body and the centered limit, respectively. With $p_k[s]=p_k(\bar{\nabla}^2s+s\bar{g})$, Lemma 4.1 and (6.6) yield
+
+<p align="center">$\displaystyle p_k[\tilde s_\infty]=\gamma\varphi,\quad \gamma=\frac{\displaystyle\int_{\mathbb{S}^n}s_0\thinspace p_k[s_0]\thinspace d\omega}{\displaystyle\int_{\mathbb{S}^n}\tilde s_\infty\thinspace \varphi\thinspace d\omega}.$</p>
+
+Since $p_k$ is homogeneous of degree $k$, the support function $\gamma^{-1/k}\tilde{s}_{\infty}$ solves (1.1). By [PaperDilation](ChristoffelMinkowski/PaperDilation.lean), the embeddings
 
 <p align="center">$\displaystyle y\longmapsto\gamma^{-1/k}\bigl(x(t,y)-C(K_t)\bigr)$</p>
 
