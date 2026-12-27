@@ -9,7 +9,7 @@ This repository contains a Lean 4 formalization of [Christoffel–Minkowski flow
 
 ## Comments on the paper
 
-### Area measures and the comparisons in Lemmas 4.2 and 4.3
+### 1. Area measures and the comparisons in Lemmas 4.2 and 4.3
 
 Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the principal radii. Lean uses this convention in [`pk`](ChristoffelMinkowski/Radii.lean). For a ball of radius $R$, the sum $p_j$ equals $\binom{n}{j}R^j$.
 
@@ -38,7 +38,7 @@ $$
 \le \binom{n}{j}b^j.
 $$
 
-### The difference quotient in Lemma 6.2
+### 2. The difference quotient in Lemma 6.2
 
 In the last equation on p. 2387, the factor $v$ is printed outside the spatial difference quotient,
 
@@ -59,11 +59,11 @@ In (6.1), the factor $v$ depends on the spatial variable $\xi$, whereas $\mu$ de
 
 The placement of $v$ on p. 2387 is a typographical error. The proof continues with the correct equation on p. 2388. The first calculation expands $\delta_{\tau}(vF(A))$ and includes the term involving $\partial v/\partial\xi^{\ell}$. The spatial $C^2$ estimates for $\rho$ and the bound for $\mu$ control $\mu(t)\delta_{\tau}(vf)$, which is included in $\Psi_1$.
 
-### Smooth convergence and the choice of parameters
+### 3. Smooth convergence and the choice of parameters
 
 The proof at the end of §6 identifies all subsequential limits up to translation. The centroid fixes the translation. [StrictTheorem.lean](ChristoffelMinkowski/StrictTheorem.lean) proves smooth convergence in the inverse Gauss parametrization. The additional argument in [FixedLabels.lean](ChristoffelMinkowski/FixedLabels.lean) uses decay of the normal speed to prove smooth convergence with the original labels in (1.4).
 
-### The strict and weak cases
+### 4. The strict and weak cases
 
 [VerifyStrict.lean](VerifyStrict.lean) checks that Theorem 1.1 is independent of the constant rank theorem and the approximation argument in §7. For Corollary 1.2, [GuanMaFullRank.lean](ChristoffelMinkowski/GuanMaFullRank.lean) proves the required full-rank conclusion by applying the maximum principle to the least principal radius. A related proof on the round sphere appears in [crt-viscosity](https://github.com/mohammadivaki/crt-viscosity/blob/dfad9419f3cc04437d1ce74f7dae66f433162b10/CrtViscosity/Applications/SpaceformApps.lean#L289).
 
@@ -257,7 +257,7 @@ Section 2 cites Makowski for short-time existence. [Short.short_time](Christoffe
 
 #### The calculation on p. 2388
 
-For the [difference quotient in Lemma 6.2](#the-difference-quotient-in-lemma-62), let $A_0=A(t,\xi)$ and $A_1=A(t,\xi+\tau e_{\ell})$. Set $A_s=(1-s)A_0+sA_1$. To compute $\delta_{\tau}(vF(A))$, we differentiate
+For the [difference quotient in Lemma 6.2](#2-the-difference-quotient-in-lemma-62), let $A_0=A(t,\xi)$ and $A_1=A(t,\xi+\tau e_{\ell})$. Set $A_s=(1-s)A_0+sA_1$. To compute $\delta_{\tau}(vF(A))$, we differentiate
 
 <p align="center">$\displaystyle v(t,\xi+s\tau e_{\ell})F(A_s)$</p>
 
