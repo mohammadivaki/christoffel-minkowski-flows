@@ -19,7 +19,7 @@ A Lean 4 formalization of the paper
 | **Dependencies** | [PaperLib](https://github.com/google-deepmind/formal-papers), [TauCeti](https://github.com/TauCetiProject/TauCeti) and mathlib `v4.37.0`. See the [pinned revisions](Vendor/README.md) and [Lake manifest](lake-manifest.json). |
 | **Source text** | Published version, *Trans. Amer. Math. Soc.* **376** (2023), 2373–2393 |
 | **Lines of Lean 4** | 73,726 across 537 main and 11 supplementary modules, excluding dependencies and audit scripts |
-| **Theorem declarations audited** | 6,719 main and 153 supplementary, including auxiliary lemmas |
+| **Theorem declarations audited** | 6,719 main and 155 supplementary, including auxiliary lemmas, in separate audits |
 | **`sorry` / `admit` count** | **0** |
 | **Custom `axiom` count** | **0** |
 | **Axioms used** | `[propext, Classical.choice, Quot.sound]` only |

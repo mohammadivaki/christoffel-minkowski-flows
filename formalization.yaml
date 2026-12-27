@@ -21,7 +21,7 @@ formalization:
   library_modules: 548
   source_lines: 73726
   main_theorems: 6719
-  supplementary_theorems: 153
+  supplementary_theorems: 155
   sorry_count: 0
   admit_count: 0
   custom_axioms: []
