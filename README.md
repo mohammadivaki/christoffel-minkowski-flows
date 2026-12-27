@@ -144,17 +144,13 @@ The datum $\varphi$ is smooth and positive and satisfies (1.2) and (1.3). The [r
 
 [PaperConservation](ChristoffelMinkowski/PaperConservation.lean) identifies the quotient in (6.6) with preservation of $W_{n-k}$. In particular the volume is constant for $k=n$. [PaperDilation](ChristoffelMinkowski/PaperDilation.lean) proves that the centered limit solves (1.1) exactly when $\gamma=1$. The embeddings
 
-$$
-y\longmapsto\gamma^{-1/k}\bigl(x(t,y)-C(K_t)\bigr)
-$$
+<p align="center">$\displaystyle y\longmapsto\gamma^{-1/k}\bigl(x(t,y)-C(K_t)\bigr)$</p>
 
 converge smoothly to an embedding with the prescribed density $\varphi$. The dilation is independent of time. The constant $\gamma$ in (6.6), the multiplier $\mu(t)$ in (1.4) and the exponential weight in Lemma 6.4 are separate quantities.
 
 [PaperLimit](ChristoffelMinkowski/PaperLimit.lean) proves uniqueness of the pair consisting of the centered limit body and the coefficient in (6.6), even among solutions specified only by their area measures. Write $K_\varphi$ for the centered solution of (1.1) and $K_0$ for the initial body. Since $W_{n-k}$ is homogeneous of degree $k+1$, [PaperScale](ChristoffelMinkowski/PaperScale.lean) also identifies the coefficient by
 
-$$
-\gamma=\left(\frac{W_{n-k}(K_0)}{W_{n-k}(K_\varphi)}\right)^{k/(k+1)}.
-$$
+<p align="center">$\displaystyle \gamma=\left(\frac{W_{n-k}(K_0)}{W_{n-k}(K_\varphi)}\right)^{k/(k+1)}.$</p>
 
 For a stationary sphere of radius $a$ and constant datum $b>0$, [Round.scale_eq](ChristoffelMinkowski/Supplement/Round.lean) computes $\gamma=\binom{n}{k} a^k/b$. For $n=2$, $k=1$, $\varphi=1$ the unit inclusion has $p_1=2$, zero normal velocity and zero centroid. Its limit has radius one. The solution with the prescribed density has radius $1/2$. The [supplement](ChristoffelMinkowski/Supplement/StationaryEmbedding.lean) verifies the hypotheses and the normal motion, and excludes an unscaled limit for the supports, the original labels and the inverse Gauss parametrization. The theorem `StationaryEmbedding.unscaled_statement_false` proves the incompatibility of uniqueness of the motion with even pointwise convergence to a solution for the unchanged datum in this example. The example uses no local existence or uniqueness hypothesis.
 
@@ -177,9 +173,7 @@ For a finite Borel measure, [SurfaceNormalize](ChristoffelMinkowski/SurfaceNorma
 
 [Nonnecessity](ChristoffelMinkowski/Nonnecessity.lean) verifies the assertion that the weak inequality in the introduction is not necessary. The following explicit example is an addition to the discussion on p. 2376. For a unit vector $a$ take
 
-$$
-s(u)=1+\frac14\langle a,u\rangle^4,\qquad \varphi=p_k[s].
-$$
+<p align="center">$\displaystyle s(u)=1+\frac14\langle a,u\rangle^4,\qquad \varphi=p_k[s].$</p>
 
 All radii are at least $1/4$. At $a$ they are all $1/4$. At $u,v$ with $u+v=a$ they are at least $3/4$. Thus $\varphi(u),\varphi(v)>2^k\varphi(a)$. The function $\varphi^{-1/k}$ violates the support inequality at this triple. The example works for every $1\le k\le n$. The strict inequality persists in a neighborhood in the even Hölder space, where the neighborhood theorem yields solvability.
 
@@ -187,15 +181,9 @@ All radii are at least $1/4$. At $a$ they are all $1/4$. At $u,v$ with $u+v=a$ t
 
 For $0<a\le s\le b$, [MixedComparison](ChristoffelMinkowski/MixedComparison.lean) proves
 
-$$
-a^j\le\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\frac{p_j[s]}{\binom{n}{j}}\thinspace d\omega
-\le b^j,
-$$
+<p align="center">$\displaystyle a^j\le\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}\frac{p_j[s]}{\binom{n}{j}}\thinspace d\omega \le b^j,$</p>
 
-$$
-\frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}s\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega
-\le b^{k+1}.
-$$
+<p align="center">$\displaystyle \frac{1}{|\mathbb{S}^n|}\int_{\mathbb{S}^n}s\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega \le b^{k+1}.$</p>
 
 For fixed $\varphi$, dividing $p_k$ by $\binom{n}{k}$ in (1.4) multiplies the normal speed by $\binom{n}{k}^{1/k}$, which amounts to a constant change of time. In (6.6) the coefficient $\gamma$ is then divided by $\binom{n}{k}$. The dependence on the initial body remains. For instance, every sphere of radius $R$ is stationary for $\varphi=1$. With the normalized polynomial it solves (1.1) precisely when $R=1$.
 
@@ -272,7 +260,7 @@ Section 2 cites Makowski for short-time existence. [Short.short_time](Christoffe
 
 1. [RoundEquation](ChristoffelMinkowski/RoundEquation.lean) proves the equation for $F$ in radial coordinates. [AnnulusEquation](ChristoffelMinkowski/AnnulusEquation.lean) extends it to a uniformly parabolic equation on an annulus. [ParabolicHarnack](ChristoffelMinkowski/ParabolicHarnack.lean), [ParabolicOscillation](ChristoffelMinkowski/ParabolicOscillation.lean) and [SpeedEstimate](ChristoffelMinkowski/SpeedEstimate.lean) prove Hölder continuity by oscillation decay.
 2. [BellmanDerivative](ChristoffelMinkowski/BellmanDerivative.lean) and [BellmanPlanes](ChristoffelMinkowski/BellmanPlanes.lean) construct the supporting planes of (6.4). [CabreRadial](ChristoffelMinkowski/CabreRadial.lean) applies the interior estimate to the degree zero extension of $-\rho$. [CabreDifference](ChristoffelMinkowski/CabreDifference.lean), [CabreOscillation](ChristoffelMinkowski/CabreOscillation.lean) and [CabreEstimate](ChristoffelMinkowski/CabreEstimate.lean) establish the estimate used here from the supporting plane inequalities and weak Harnack. The ellipticity constants are independent of a lower bound for $F$.
-3. [SegmentsGeometry](ChristoffelMinkowski/SegmentsGeometry.lean) and [SegmentsIntegral](ChristoffelMinkowski/SegmentsIntegral.lean) integrate along the segment of shape operators. [AndrewsTime](ChristoffelMinkowski/AndrewsTime.lean) proves the two time estimates by difference quotients. The [difference quotient in Lemma 6.2](#the-difference-quotient-in-lemma-62) is computed below. [Schauder](ChristoffelMinkowski/Schauder.lean) estimates both integrals in $\mu$ and concludes Lemmas 6.1 and 6.2.
+3. [SegmentsGeometry](ChristoffelMinkowski/SegmentsGeometry.lean) and [SegmentsIntegral](ChristoffelMinkowski/SegmentsIntegral.lean) integrate along the segment of shape operators. [AndrewsTime](ChristoffelMinkowski/AndrewsTime.lean) proves the two time estimates by difference quotients. The calculation on p. 2388 is given below. [Schauder](ChristoffelMinkowski/Schauder.lean) estimates both integrals in $\mu$ and concludes Lemmas 6.1 and 6.2.
 4. [SmoothSymbol](ChristoffelMinkowski/SmoothSymbol.lean) proves uniform parabolicity for the radial equation once the curvatures lie in a compact subset of the positive cone. [LinearCylinder](ChristoffelMinkowski/LinearCylinder.lean), [FrozenEquation](ChristoffelMinkowski/FrozenEquation.lean) and [SchauderSpatial](ChristoffelMinkowski/SchauderSpatial.lean) differentiate only in space. The argument uses the Hölder bound for $\mu$ without differentiating $\mu$ in time. [SchauderRadial](ChristoffelMinkowski/SchauderRadial.lean) treats the half-open interval of Proposition 6.3 and the moving intervals in Lemma 6.5.
 5. [WeightInequalities](ChristoffelMinkowski/WeightInequalities.lean) proves the two inequalities for the exponentially weighted speeds in Lemma 6.4. [SphericalHarnack](ChristoffelMinkowski/SphericalHarnack.lean), [SphericalMaximum](ChristoffelMinkowski/SphericalMaximum.lean) and [LiebermanProof](ChristoffelMinkowski/LiebermanProof.lean) prove the weak Harnack and local maximum estimates on the sphere. These estimates yield the uniform positive lower bound for $F$.
 
@@ -280,9 +268,7 @@ Section 2 cites Makowski for short-time existence. [Short.short_time](Christoffe
 
 For the [difference quotient in Lemma 6.2](#the-difference-quotient-in-lemma-62) set $A_s=(1-s)A_0+sA_1$. To compute $\delta_\tau(vF)$, differentiate
 
-$$
-v(t,\xi+s\tau e_\ell)F(A_s)
-$$
+<p align="center">$\displaystyle v(t,\xi+s\tau e_\ell)F(A_s)$</p>
 
 with respect to $s$. Differentiation of the first factor accounts for the integral involving $\partial_{\xi_\ell}v$. Differentiation of the second factor yields the coefficient of $\delta_\tau A$. In [Regularity.lean](ChristoffelMinkowski/Regularity.lean), `Regularity.SegmentData.quotient` proves this decomposition and `Regularity.difference_equation` applies it to the equation for $\delta_\tau\rho$.
 
@@ -297,21 +283,15 @@ The argument after (6.6) identifies every subsequential limit of the centered hy
 
 Write $J(t)=\int_{\mathbb{S}^n}s_t\varphi\thinspace d\omega$ and let $v_t$ be the normal velocity as a function of $u$. On the compact family constructed in §6, [StabilityFamily](ChristoffelMinkowski/StabilityFamily.lean) proves
 
-$$
-0\le J(t)-J(\infty)\le C\bigl(-J'(t)\bigr),
-$$
+<p align="center">$\displaystyle 0\le J(t)-J(\infty)\le C\bigl(-J'(t)\bigr),$</p>
 
-$$
-\int_{\mathbb{S}^n}v_t^2\thinspace d\omega\le M\bigl(-J'(t)\bigr).
-$$
+<p align="center">$\displaystyle \int_{\mathbb{S}^n}v_t^2\thinspace d\omega\le M\bigl(-J'(t)\bigr).$</p>
 
 For the first inequality, [StabilityGap](ChristoffelMinkowski/StabilityGap.lean) and [StabilityPairing](ChristoffelMinkowski/StabilityPairing.lean) quantify the equality case of the Newton tensor comparison. [TraceControl](ChristoffelMinkowski/TraceControl.lean) applies the spherical Poincaré inequality to the difference of the inverse Gauss maps after a translation. [StabilityScale](ChristoffelMinkowski/StabilityScale.lean) uses conservation of the mixed integral. The comparison density is $\mu(t)^{-k}\varphi$, obtained by dilating the limit in (6.6). [StabilityPower](ChristoffelMinkowski/StabilityPower.lean) estimates both squared differences, of the densities and of their negative powers, by the dissipation in Lemma 4.1.
 
 [StabilityTime](ChristoffelMinkowski/StabilityTime.lean) first proves exponential decay of $J(t)-J(\infty)$. The uniform Lipschitz bound for $J'$ in [SpeedRegularity](ChristoffelMinkowski/SpeedRegularity.lean) then implies exponential decay of the squared $L^2$ norm of $v_t$. [DecayInterpolation](ChristoffelMinkowski/DecayInterpolation.lean) passes to all spatial derivatives. If $G_t$ denotes the inverse Gauss map, the tangential part of (1.4) reads
 
-$$
-DG_t(\nu_t(y))\thinspace \partial_t\nu_t(y)=-\bar\nabla v_t(\nu_t(y)).
-$$
+<p align="center">$\displaystyle DG_t(\nu_t(y))\thinspace \partial_t\nu_t(y)=-\bar\nabla v_t(\nu_t(y)).$</p>
 
 [NormalDrift](ChristoffelMinkowski/NormalDrift.lean), [NormalLimit](ChristoffelMinkowski/NormalLimit.lean) and [LabelComposition](ChristoffelMinkowski/LabelComposition.lean) prove smooth convergence of the normal maps to a diffeomorphism and pass to the compositions. [FixedLabels](ChristoffelMinkowski/FixedLabels.lean) concludes the proof with $y$ fixed. The definition [`Paper.CenteredLimit`](ChristoffelMinkowski/PaperDilation.lean) requires uniform convergence of the spatial derivatives of every order, computed on extensions constant along rays.
 
@@ -339,25 +319,17 @@ For $1\le k < n$ this proof applies Theorem 1.1 to the unit sphere along the str
 
 [Steiner](ChristoffelMinkowski/Steiner.lean) fixes the translation of each solution. [GuanMaSecond](ChristoffelMinkowski/GuanMaSecond.lean) proves uniform estimates through order two. [GuanMaFamily](ChristoffelMinkowski/GuanMaFamily.lean) proves the higher derivative bounds along the family of Lemma 7.1. The proof uses the interior estimates for a single equation in Euclidean space. Write $a=(\tau,z_\tau)$ and set
 
-$$
-u_a(x,w)=\lVert x\rVert s_\tau(x/\lVert x\rVert)+\langle a,w\rangle .
-$$
+<p align="center">$\displaystyle u_a(x,w)=\lVert x\rVert s_\tau(x/\lVert x\rVert)+\langle a,w\rangle .$</p>
 
 By [ConeSupport](ChristoffelMinkowski/ConeSupport.lean), [ProductSupport](ChristoffelMinkowski/ProductSupport.lean) and [HessianDensity](ChristoffelMinkowski/HessianDensity.lean), the nonzero eigenvalues of $D^2u_a$ are $r_i/\lVert x\rVert$. The remaining eigenvalues vanish. Since $D_wu_a=a$, the right-hand side can be written as a fixed smooth function of $x$ and $D_wu_a$. [NewtonParabolic](ChristoffelMinkowski/NewtonParabolic.lean) proves ellipticity and concavity on the required sets. [EllipticInterior](ChristoffelMinkowski/EllipticInterior.lean) applies the parabolic Evans–Krylov and Schauder estimates to the stationary functions $u_a$ on the time interval $(0,1]$. [EllipticBounds](ChristoffelMinkowski/EllipticBounds.lean) verifies the compactness hypotheses. Restriction to $w=0$ and $\lVert x\rVert=1$ yields bounds for every spatial derivative of the supports.
 
 For the limiting support function, the proof of the Guan–Ma full-rank theorem begins with the [Minkowski identities](ChristoffelMinkowski/MinkowskiIdentity.lean). For $0\le\ell < n$ these read
 
-$$
-(n-\ell)\int s p_\ell\thinspace d\omega
-=(\ell+1)\int p_{\ell+1}\thinspace d\omega.
-$$
+<p align="center">$\displaystyle (n-\ell)\int s p_\ell\thinspace d\omega =(\ell+1)\int p_{\ell+1}\thinspace d\omega.$</p>
 
 Here both integrals are over $\mathbb{S}^n$. Dividing by $(n-\ell)\binom{n}{\ell}$ gives the equivalent identity
 
-$$
-\int s\frac{p_\ell}{\binom{n}{\ell}}\thinspace d\omega
-=\int\frac{p_{\ell+1}}{\binom{n}{\ell+1}}\thinspace d\omega.
-$$
+<p align="center">$\displaystyle \int s\frac{p_\ell}{\binom{n}{\ell}}\thinspace d\omega =\int\frac{p_{\ell+1}}{\binom{n}{\ell+1}}\thinspace d\omega.$</p>
 
 Since $s>0$ after translation and the radii are nonnegative, iteration from $p_0=1$ shows that the integral of $p_n$ is positive. Hence all the radii are positive at some point. [GuanMaVariation](ChristoffelMinkowski/GuanMaVariation.lean) varies an eigenvector corresponding to the least principal radius along geodesics. [GuanMaInverse](ChristoffelMinkowski/GuanMaInverse.lean) and [GuanMaError](ChristoffelMinkowski/GuanMaError.lean) control the quadratic terms at a contact point. The [spherical cap barrier](ChristoffelMinkowski/GuanMaBarrier.lean) and [GuanMa.constant_rank](ChristoffelMinkowski/GuanMaFullRank.lean) exclude any zero of the least principal radius.
 
