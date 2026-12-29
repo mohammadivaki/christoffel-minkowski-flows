@@ -22,6 +22,8 @@ formalization:
   source_lines: 73726
   main_theorems: 6719
   supplementary_theorems: 155
+  main_theorem_entries: 6741
+  supplementary_theorem_entries: 156
   sorry_count: 0
   admit_count: 0
   custom_axioms: []
@@ -29,7 +31,7 @@ formalization:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
-  verification_command: "lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement && lake env lean Verify.lean && lake env lean VerifyStrict.lean && lake env lean VerifySupplement.lean"
+  verification_command: "lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement && lake env lean Verify.lean && lake env lean --run Replay.lean && lake env lean VerifyStrict.lean && lake env lean VerifySupplement.lean"
 
 results:
   - paper_ref: "Theorem 1.1"

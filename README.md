@@ -337,11 +337,14 @@ With [elan](https://github.com/leanprover/elan) installed, run the following com
 1. `lake exe cache get`
 2. `lake build ChristoffelMinkowski ChristoffelMinkowski.Supplement`
 3. `lake env lean Verify.lean`
-4. `lake env lean VerifyStrict.lean`
-5. `lake env lean VerifySupplement.lean`
+4. `lake env lean --run Replay.lean`
+5. `lake env lean VerifyStrict.lean`
+6. `lake env lean VerifySupplement.lean`
 
 The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins mathlib. The bundled [PaperLib and TauCeti sources](Vendor/README.md) retain their upstream licenses.
 
-The [main audit](Verify.lean) checks 6,719 theorem declarations across 537 modules. The [supplementary audit](VerifySupplement.lean) checks 155 declarations across 11 modules. The 73,726 lines of Lean source contain no `sorry`, `admit` or custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+The [main audit](Verify.lean) checks the project declarations for incomplete proofs and unexpected axioms. The 537 main modules contain 6,741 theorem entries. The [supplementary audit](VerifySupplement.lean) checks 156 theorem entries in 11 modules. The counts include identical declarations generated in more than one module. The 73,726 lines of Lean source contain no `sorry`, `admit` or custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+
+[Replay.lean](Replay.lean) rechecks the declarations of both the main library and the supplement in Lean’s kernel over the external imports.
 
 For an independent check, run `python3 VerifyExport.py` after building. The [script](VerifyExport.py) exports selected theorems with their dependencies and replays them using six checkers in the pinned toolchain.
