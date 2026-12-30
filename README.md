@@ -346,14 +346,6 @@ In (6.1), the factor $v$ depends on the spatial variable $\xi$, whereas $\mu$ de
 
 The placement of $v$ on p. 2387 is a typographical error. The proof continues with the correct equation on p. 2388. The first calculation expands $\delta_{\tau}(vF(A))$ and includes the term involving $\partial v/\partial\xi^{\ell}$. The spatial $C^2$ estimates for $\rho$ and the bound for $\mu$ control $\mu(t)\delta_{\tau}(vf)$, which is included in $\Psi_1$.
 
-### 3. Smooth convergence and the choice of parameters
-
-The proof at the end of §6 identifies all subsequential limits up to translation. The centroid fixes the translation. [StrictTheorem.lean](ChristoffelMinkowski/StrictTheorem.lean) proves smooth convergence in the inverse Gauss parametrization. The additional argument in [FixedLabels.lean](ChristoffelMinkowski/FixedLabels.lean) uses decay of the normal speed to prove smooth convergence with the original labels in (1.4).
-
-### 4. The strict and weak cases
-
-[VerifyStrict.lean](VerifyStrict.lean) checks that Theorem 1.1 is independent of the constant rank theorem and the approximation argument in §7. For Corollary 1.2, [GuanMaFullRank.lean](ChristoffelMinkowski/GuanMaFullRank.lean) proves the required full-rank conclusion by applying the maximum principle to the least principal radius. A related proof on the round sphere appears in [crt-viscosity](https://github.com/mohammadivaki/crt-viscosity/blob/dfad9419f3cc04437d1ce74f7dae66f433162b10/CrtViscosity/Applications/SpaceformApps.lean#L289).
-
 ## Build and Verification
 
 With [elan](https://github.com/leanprover/elan) installed, run the following commands at the repository root.
