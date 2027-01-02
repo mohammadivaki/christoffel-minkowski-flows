@@ -332,11 +332,7 @@ Page 2376 defines $p_j$ as the elementary symmetric sum of degree $j$ in the pri
 With this definition of $p_j$, the area measure formula on p. 2376 requires the factor $1/\binom{n}{j}$ for $j=n-i$. Write $s=s_K$ and $\int g=\int_{\mathbb{S}^n}g\thinspace d\omega$. With the Steiner formula and first variation on p. 2375, [SmoothArea](ChristoffelMinkowski/SmoothArea.lean) and [PaperArea](ChristoffelMinkowski/PaperArea.lean) prove
 
 $$
-dS_{n-k}(K)=\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega,
-$$
-
-$$
-\int s p_k[s]=(n+1)\binom{n}{k}W_{n-k}(K).
+dS_{n-k}(K)=\frac{p_k[s]}{\binom{n}{k}}\thinspace d\omega,\qquad \int s p_k[s]=(n+1)\binom{n}{k}W_{n-k}(K).
 $$
 
 Let $\tilde s$ be the support function with the centroid as origin. Write $a=\min\tilde s$, $b=\max\tilde s$ and $p_j=p_j[\tilde s]$. By the [mixed-volume comparison](ChristoffelMinkowski/MixedComparison.lean) in Lemma 4.2, we have
