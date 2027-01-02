@@ -361,10 +361,7 @@ $$
 The equation should be
 
 $$
-\begin{aligned}
-\partial_t\delta_{\tau}\rho&=\delta_{\tau}\bigl((\mu f-F)v\bigr)\\
-&=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF).
-\end{aligned}
+\partial_t\delta_{\tau}\rho=\delta_{\tau}\bigl((\mu f-F)v\bigr)=\mu(t)\delta_{\tau}(vf)-\delta_{\tau}(vF).
 $$
 
 In (6.1), the factor $v$ depends on the spatial variable $\xi$, whereas $\mu$ depends only on $t$.
